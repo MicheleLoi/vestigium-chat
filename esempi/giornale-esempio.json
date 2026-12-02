@@ -1,0 +1,29 @@
+{
+  "formato": "vestigium-chat/1",
+  "progetto": "Esempio",
+  "esportato": "2026-12-02T20:15:00.000Z",
+  "voci": [
+    {
+      "n": 1,
+      "quando": "2026-12-02T20:10:00.000Z",
+      "progetto": "Esempio",
+      "titolo": "Si comincia",
+      "testo": "Prima voce di esempio: il progetto parte con il Giornale vuoto.",
+      "proponente": "assistente-claude",
+      "proposta": "p-20261202-inizio",
+      "prec": "0000000000000000000000000000000000000000000000000000000000000000",
+      "impronta": "771de3325a29e375573821aed9b1e7e6de2bcc4b25e393e8e2c678c48a9061b7"
+    },
+    {
+      "n": 2,
+      "quando": "2026-12-02T20:12:30.000Z",
+      "progetto": "Esempio",
+      "titolo": "Una scelta, con le sue ragioni",
+      "testo": "Seconda voce di esempio. Le voci non si modificano: una correzione è una voce nuova che cita questa per numero.\n\nI caratteri accentati (è, à, ù) e le virgolette \"doppie\" entrano nell’impronta così come sono.",
+      "proponente": "assistente-claude",
+      "proposta": "p-20261202-scelta",
+      "prec": "771de3325a29e375573821aed9b1e7e6de2bcc4b25e393e8e2c678c48a9061b7",
+      "impronta": "99f1a2447feb2b07b2de423038166d60483c6d5c78289658a5ba8fe71e3add77"
+    }
+  ]
+}

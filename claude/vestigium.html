@@ -1,0 +1,343 @@
+<title>Vestigium</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una colonna di registro — prima ciò che aspetta una decisione, poi il Giornale numerato, in fondo la catena. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --fg: #151a21;
+  --muted: #5b6674;
+  --line: #d9dfe6;
+  --accent: #1d5a86;
+  --accent-fg: #ffffff;
+  --accent-soft: #e3edf5;
+  --ok: #1f7a4d;
+  --warn: #9a5b00;
+  --bad: #b3261e;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1318; --surface: #171d24; --fg: #e6ebf1; --muted: #9aa6b4; --line: #2a333d;
+    --accent: #7db4dc; --accent-fg: #0b1620; --accent-soft: #1b2a37;
+    --ok: #5cc28d; --warn: #e0a84a; --bad: #f08a80; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1318; --surface: #171d24; --fg: #e6ebf1; --muted: #9aa6b4; --line: #2a333d;
+  --accent: #7db4dc; --accent-fg: #0b1620; --accent-soft: #1b2a37;
+  --ok: #5cc28d; --warn: #e0a84a; --bad: #f08a80; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 36px; }
+header { display: grid; gap: 6px; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: 1.9rem; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; margin: 0; display: flex; align-items: baseline; gap: 10px; }
+h2 .count { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+section { display: grid; gap: 14px; }
+.empty { color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; padding: 16px; margin: 0; }
+.prop { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.prop h3, .voce h3 { margin: 0; font-size: 1rem; font-weight: 600; text-wrap: balance; }
+.meta { color: var(--muted); font-size: 0.82rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.testo { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.azioni { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: inherit; font-weight: 500; border-radius: 7px; padding: 8px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+button.primario { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+button:disabled { opacity: 0.55; cursor: default; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.avviso { font-size: 0.85rem; color: var(--warn); margin: 0; }
+.errore { font-size: 0.85rem; color: var(--bad); margin: 0; }
+ol.giornale { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.voce { display: grid; grid-template-columns: 5.5rem 1fr; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.voce > div { min-width: 0; display: grid; gap: 8px; }
+.num { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.impronta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); overflow-wrap: anywhere; }
+.stato-voce { font-size: 0.75rem; font-weight: 600; }
+.stato-voce.ok { color: var(--ok); }
+.stato-voce.ko { color: var(--bad); }
+.catena { background: var(--accent-soft); border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
+.catena p { margin: 0; }
+.testa { font-family: var(--font-mono); font-size: 0.8rem; overflow-wrap: anywhere; }
+.nota { color: var(--muted); font-size: 0.82rem; margin: 0; }
+@media (max-width: 480px) {
+  .voce { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prop, .voce { animation: entra 0.18s ease-out; }
+  @keyframes entra { from { opacity: 0.4; } to { opacity: 1; } }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1 id="titolo">Vestigium</h1>
+    <p class="sub">L'assistente propone, tu metti agli atti. Ogni voce del Giornale è legata alla precedente da un'impronta SHA-256; il notaio, quando lo colleghi, ne testimonia la data.</p>
+    <p class="nota" id="stato-connessione">Collegamento al registro in corso…</p>
+  </header>
+
+  <section aria-labelledby="h-proposte">
+    <h2 id="h-proposte">Da decidere <span class="count" id="n-proposte"></span></h2>
+    <div id="proposte"><p class="empty">Nessuna proposta in attesa. Chiedi all'assistente di depositarne una: comparirà qui.</p></div>
+  </section>
+
+  <section aria-labelledby="h-giornale">
+    <h2 id="h-giornale">Giornale del lavoro <span class="count" id="n-voci"></span></h2>
+    <ol class="giornale" id="giornale"></ol>
+    <p class="empty" id="giornale-vuoto">Il Giornale è vuoto. La prima voce messa agli atti avrà il numero 1.</p>
+  </section>
+
+  <section aria-labelledby="h-catena">
+    <h2 id="h-catena">Catena</h2>
+    <div class="catena">
+      <p id="esito-catena">Nessuna voce da verificare.</p>
+      <p class="nota">Impronta dell'ultima voce, da dare al notaio:</p>
+      <p class="testa" id="testa">—</p>
+      <div class="azioni">
+        <button id="b-copia" type="button">Copia impronta</button>
+        <button id="b-verifica" type="button">Verifica di nuovo</button>
+        <button id="b-esporta-json" type="button">Scarica il Giornale (JSON)</button>
+        <button id="b-esporta-md" type="button">Scarica il Giornale (Markdown)</button>
+      </div>
+      <p class="nota" id="esito-azione" aria-live="polite"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const FORMATO = "vestigium-chat/1";
+const ZERO = "0".repeat(64);
+const tabId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
+
+let db = null, user = null, downloads = null;
+let proposte = [];         // documenti in proposte/
+let voci = [];             // documenti in giornale/, ordinati per n
+let progetto = "";
+let verifica = new Map();  // n -> true/false
+let inAttesa = new Set();  // proposte con una conferma in corso
+let confermaAperta = null; // id della proposta con il secondo passo aperto
+let errori = new Map();    // id proposta -> messaggio
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, testo) => { const e = document.createElement(tag); if (cls) e.className = cls; if (testo != null) e.textContent = testo; return e; };
+
+async function sha256hex(s) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, "0")).join("");
+}
+function canonica(v) {
+  return JSON.stringify([FORMATO, v.n, v.quando, v.progetto, v.titolo, v.testo, v.proponente, v.proposta, v.prec]);
+}
+const impronta = (v) => sha256hex(canonica(v));
+const idVoce = (n) => "voce-" + String(n).padStart(6, "0");
+const fmtData = (iso) => { try { return new Date(iso).toLocaleString("it-IT", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return iso; } };
+const str = (x) => (typeof x === "string" ? x : "");
+
+function proposteAperte() {
+  const registrate = new Set(voci.map((v) => v.proposta));
+  return proposte
+    .filter((p) => p.stato !== "rifiutata" && !registrate.has(p.id))
+    .sort((a, b) => str(a.creata).localeCompare(str(b.creata)));
+}
+
+function render() {
+  if (progetto) { $("titolo").textContent = "Vestigium · " + progetto; }
+  const aperte = proposteAperte();
+  $("n-proposte").textContent = aperte.length ? String(aperte.length) : "";
+  const box = $("proposte");
+  box.replaceChildren();
+  if (!aperte.length) {
+    box.append(el("p", "empty", "Nessuna proposta in attesa. Chiedi all'assistente di depositarne una: comparirà qui."));
+  }
+  for (const p of aperte) {
+    const card = el("article", "prop");
+    card.append(el("h3", null, str(p.titolo) || "(senza titolo)"));
+    const meta = el("div", "meta");
+    meta.append(el("span", null, "Proposta da " + (str(p.proponente) || "assistente")));
+    if (p.creata) meta.append(el("span", null, fmtData(p.creata)));
+    card.append(meta);
+    card.append(el("p", "testo", str(p.testo)));
+    const az = el("div", "azioni");
+    const occupato = inAttesa.has(p.id);
+    if (confermaAperta === p.id) {
+      const si = el("button", "primario", occupato ? "Metto agli atti…" : "Conferma: metti agli atti");
+      si.type = "button"; si.disabled = occupato;
+      si.addEventListener("click", () => mettiAgliAtti(p.id));
+      const no = el("button", null, "Annulla");
+      no.type = "button"; no.disabled = occupato;
+      no.addEventListener("click", () => { confermaAperta = null; render(); });
+      az.append(si, no);
+    } else {
+      const atti = el("button", "primario", "Metti agli atti");
+      atti.type = "button"; atti.disabled = !db || occupato;
+      atti.addEventListener("click", () => { confermaAperta = p.id; errori.delete(p.id); render(); });
+      const rif = el("button", null, "Rifiuta");
+      rif.type = "button"; rif.disabled = !db || occupato;
+      rif.addEventListener("click", () => rifiuta(p.id));
+      az.append(atti, rif);
+    }
+    card.append(az);
+    if (errori.has(p.id)) card.append(el("p", "errore", errori.get(p.id)));
+    box.append(card);
+  }
+
+  $("n-voci").textContent = voci.length ? String(voci.length) : "";
+  $("giornale-vuoto").hidden = voci.length > 0;
+  const ol = $("giornale");
+  ol.replaceChildren();
+  for (const v of [...voci].reverse()) {
+    const li = el("li", "voce");
+    li.append(el("span", "num", "N. " + String(v.n).padStart(4, "0")));
+    const corpo = el("div");
+    corpo.append(el("h3", null, str(v.titolo)));
+    const meta = el("div", "meta");
+    meta.append(el("span", null, fmtData(v.quando)));
+    meta.append(el("span", null, "Proposta da " + (str(v.proponente) || "assistente")));
+    meta.append(el("span", null, "Messa agli atti con un clic"));
+    corpo.append(meta);
+    corpo.append(el("p", "testo", str(v.testo)));
+    corpo.append(el("span", "impronta", "impronta " + str(v.impronta)));
+    if (verifica.has(v.n)) {
+      corpo.append(el("span", "stato-voce " + (verifica.get(v.n) ? "ok" : "ko"),
+        verifica.get(v.n) ? "Impronta verificata" : "Impronta non corrispondente: la voce o la catena è stata alterata"));
+    }
+    li.append(corpo);
+    ol.append(li);
+  }
+  const ultima = voci[voci.length - 1];
+  $("testa").textContent = ultima ? str(ultima.impronta) : "—";
+}
+
+async function verificaCatena() {
+  const esito = new Map();
+  let prec = ZERO, integra = true, attesoN = 1;
+  for (const v of voci) {
+    const ok = v.n === attesoN && v.prec === prec && (await impronta(v)) === v.impronta;
+    esito.set(v.n, ok);
+    if (!ok) integra = false;
+    prec = v.impronta; attesoN = v.n + 1;
+  }
+  verifica = esito;
+  $("esito-catena").textContent = !voci.length
+    ? "Nessuna voce da verificare."
+    : integra
+      ? "Catena integra: " + voci.length + (voci.length === 1 ? " voce verificata" : " voci verificate") + " nel browser."
+      : "Attenzione: la catena non torna. Le voci segnate in rosso sono state alterate o mancano.";
+  render();
+}
+
+async function mettiAgliAtti(pid) {
+  if (!db || inAttesa.has(pid)) return;
+  inAttesa.add(pid); errori.delete(pid); render();
+  try {
+    const blocco = await db.doc("sistema/blocco").acquire({ holder: tabId, ttlMs: 15000 });
+    if (!blocco.acquired) throw new Error("Un'altra conferma è in corso. Riprova tra qualche secondo.");
+    const pSnap = await db.doc("proposte/" + pid).get();
+    if (!pSnap.exists) throw new Error("La proposta non esiste più.");
+    const p = pSnap.data();
+    if (p.stato === "rifiutata") throw new Error("La proposta è stata rifiutata nel frattempo.");
+    const ultime = await db.collection("giornale").orderBy("n", "desc").limit(1).get();
+    const ultima = ultime.empty ? null : ultime.docs[0].data();
+    if (ultima && ultima.proposta === pid) throw new Error("Questa proposta è già nel Giornale.");
+    const gia = await db.collection("giornale").where("proposta", "==", pid).limit(1).get();
+    if (!gia.empty) throw new Error("Questa proposta è già nel Giornale.");
+    const n = ultima ? ultima.n + 1 : 1;
+    const voce = {
+      n, quando: new Date().toISOString(), progetto: progetto || str(p.progetto),
+      titolo: str(p.titolo), testo: str(p.testo), proponente: str(p.proponente) || "assistente",
+      proposta: pid, prec: ultima ? ultima.impronta : ZERO,
+    };
+    voce.impronta = await impronta(voce);
+    voce.formato = FORMATO;
+    voce.confermata_da = user ? await user.id() : null;
+    const ref = db.doc("giornale/" + idVoce(n));
+    const esiste = await ref.get();
+    if (esiste.exists) throw new Error("Il numero " + n + " è già occupato. Riprova.");
+    await ref.set(voce);
+    try { await db.doc("proposte/" + pid).update({ stato: "agli-atti", voce: n, chiusa: voce.quando }); } catch (e) { /* lo stato si ricava dal Giornale */ }
+    confermaAperta = null;
+    $("esito-azione").textContent = "Voce N. " + n + " messa agli atti.";
+  } catch (e) {
+    errori.set(pid, (e && e.message) || "La conferma non è riuscita. Riprova.");
+  } finally {
+    inAttesa.delete(pid); render();
+  }
+}
+
+async function rifiuta(pid) {
+  if (!db) return;
+  inAttesa.add(pid); render();
+  try {
+    await db.doc("proposte/" + pid).update({ stato: "rifiutata", chiusa: new Date().toISOString() });
+  } catch (e) {
+    errori.set(pid, "Il rifiuto non è stato salvato. Riprova.");
+  } finally { inAttesa.delete(pid); render(); }
+}
+
+function esportazione() {
+  return {
+    formato: FORMATO, progetto, esportato: new Date().toISOString(),
+    voci: voci.map((v) => ({ n: v.n, quando: v.quando, progetto: v.progetto, titolo: v.titolo, testo: v.testo,
+      proponente: v.proponente, proposta: v.proposta, prec: v.prec, impronta: v.impronta })),
+  };
+}
+function markdown() {
+  const righe = ["# Giornale del lavoro" + (progetto ? " — " + progetto : ""), "",
+    "Formato " + FORMATO + ". Ogni impronta è SHA-256 della forma canonica descritta in SPECIFICA.md.", ""];
+  for (const v of voci) {
+    righe.push("## N. " + v.n + " | " + v.quando + " | " + v.titolo, "", "Proponente: " + v.proponente, "", v.testo, "",
+      "Precedente: `" + v.prec + "`  ", "Impronta: `" + v.impronta + "`", "");
+  }
+  return righe.join("\n");
+}
+async function scarica(nome, testo) {
+  if (!downloads) { $("esito-azione").textContent = "Lo scaricamento non è disponibile in questa vista."; return; }
+  try { await downloads.save({ filename: nome, data: testo }); $("esito-azione").textContent = "File pronto: " + nome; }
+  catch (e) { $("esito-azione").textContent = e && e.code === "declined" ? "Scaricamento annullato." : "Lo scaricamento non è riuscito."; }
+}
+const nomeFile = (est) => "giornale-" + (progetto || "vestigium").toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + new Date().toISOString().slice(0, 10) + "." + est;
+
+$("b-copia").addEventListener("click", () => {
+  const t = $("testa").textContent;
+  if (!t || t === "—") return;
+  navigator.clipboard.writeText(t).then(
+    () => { $("esito-azione").textContent = "Impronta copiata."; },
+    () => { const r = document.createRange(); r.selectNodeContents($("testa")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("esito-azione").textContent = "Impronta selezionata: copiala con Ctrl+C."; });
+});
+$("b-verifica").addEventListener("click", () => verificaCatena());
+$("b-esporta-json").addEventListener("click", () => scarica(nomeFile("json"), JSON.stringify(esportazione(), null, 2)));
+$("b-esporta-md").addEventListener("click", () => scarica(nomeFile("md"), markdown()));
+
+render();
+
+(async () => {
+  const c = window.claude;
+  if (!c || !c.use) { $("stato-connessione").textContent = "Apri questa pagina in Claude per usare il registro."; return; }
+  [db, user, downloads] = await Promise.all([c.use("db"), c.use("user"), c.use("downloads")]);
+  if (!db) { $("stato-connessione").textContent = "Il registro non è raggiungibile in questa vista. Accedi a Claude e riapri la pagina."; render(); return; }
+  const timer = setTimeout(() => { $("stato-connessione").textContent = "Il registro non risponde ancora: i dati potrebbero non essere aggiornati."; }, 10000);
+  let pronto = { proposte: false, giornale: false };
+  const fatto = (k, snap) => {
+    if (!snap.metadata.fromCache) pronto[k] = true;
+    if (pronto.proposte && pronto.giornale) { clearTimeout(timer); $("stato-connessione").textContent = "Registro collegato."; }
+  };
+  const errore = () => { clearTimeout(timer); $("stato-connessione").textContent = "Il collegamento al registro si è interrotto. Ricarica la pagina."; };
+  db.doc("impostazioni/progetto").onSnapshot((s) => { progetto = s.exists ? str(s.data().nome) : ""; render(); }, () => {});
+  db.collection("proposte").onSnapshot((snap) => {
+    proposte = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+    fatto("proposte", snap); render();
+  }, errore);
+  db.collection("giornale").orderBy("n", "asc").onSnapshot((snap) => {
+    voci = snap.docs.map((d) => d.data()).filter((v) => typeof v.n === "number");
+    fatto("giornale", snap); verificaCatena();
+  }, errore);
+  render();
+})();
+</script>
