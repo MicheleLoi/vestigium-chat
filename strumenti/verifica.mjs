@@ -4,6 +4,7 @@
 // Nessuna dipendenza. Esce con 0 se la catena è integra, 1 altrimenti.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const FORMATO = "vestigium-chat/1";
 const ZERO = "0".repeat(64);
@@ -28,7 +29,8 @@ export function verifica(giornale) {
   return { integra: problemi.length === 0, voci: (giornale.voci ?? []).length, ultima: prec, problemi };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// pathToFileURL rende il confronto corretto anche su Windows (file:///C:/...).
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const file = process.argv[2];
   if (!file) { console.error("Uso: node strumenti/verifica.mjs giornale.json"); process.exit(2); }
   const esito = verifica(JSON.parse(readFileSync(file, "utf8")));

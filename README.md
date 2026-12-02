@@ -39,6 +39,8 @@ Prototipo del 2 dicembre 2026. Provato su situazioni costruite:
 - La pagina pubblicata su Claude con una proposta depositata; le regole di accesso controllate (chi non è il proprietario non legge niente).
 - Il verificatore sull'esempio intatto e su una copia alterata.
 
-Non ancora provato nell'uso vero, e non provato il caso di due clic contemporanei da due schede. Il collegamento diretto al notaio non c'è: per ora l'impronta si copia.
+- Sulla pagina vera, su claude.ai: una proposta di prova messa agli atti con un clic dal proprietario; voce 1 letta dal database con l'impronta giusta; Giornale scaricato su Windows (751 byte) con la stessa impronta, verificato con `verifica()`. Questa prova ha trovato un difetto del verificatore su Windows (da riga di comando non stampava niente e usciva con 0), corretto.
+
+Non ancora provato nell'uso vero su un progetto reale, e non provato il caso di due clic contemporanei da due schede. Il collegamento diretto al notaio non c'è: per ora l'impronta si copia.
 
 È una versione leggera di Vestigium, l'applicazione per computer che segue una cartella di lavoro con Git. Questa non segue file: tiene solo proposte e Giornale.
