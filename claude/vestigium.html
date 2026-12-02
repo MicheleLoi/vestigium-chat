@@ -329,7 +329,10 @@ const MSG_MCP = {
   blocked_by_policy: "La tua organizzazione blocca questo strumento.",
 };
 const NON_RIPROVARE = new Set(Object.keys(MSG_MCP));
-const msgErrore = (e) => MSG_MCP[e && e.code] || ("Il notaio non ha risposto come previsto" + (e && e.message ? ": " + e.message : "."));
+const msgErrore = (e) => {
+  const base = MSG_MCP[e && e.code] || ("Il notaio non ha risposto come previsto" + (e && e.message ? ": " + e.message : "."));
+  return base + (e && e.strumento ? " (strumento " + e.strumento + (e.code ? ", codice " + e.code : "") + ")" : "");
+};
 const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const progettoNotaio = () => str(impostazioni.notaio) || (progetto ? "vestigium-chat:" + slug(progetto) : "");
 const catenaIntegra = () => voci.length > 0 && voci.every((v) => verifica.get(v.n) === true);
@@ -388,9 +391,11 @@ async function trovaNotaio() {
 }
 
 async function chiama(tool, input) {
-  const r = await mcp.callTool(notaio, tool, input);
+  let r;
+  try { r = await mcp.callTool(notaio, tool, input); }
+  catch (e) { throw Object.assign(new Error((e && e.message) || "errore"), { code: e && e.code, strumento: tool }); }
   const p = r && r.payload;
-  if (p && typeof p === "object" && p.error) { const err = new Error(p.detail || p.error); err.code = "tool_error"; err.payload = p; throw err; }
+  if (p && typeof p === "object" && p.error) { const err = new Error(p.detail || p.error); err.code = "tool_error"; err.payload = p; err.strumento = tool; throw err; }
   return p;
 }
 
@@ -408,7 +413,9 @@ async function ancora() {
       if (senzaUnaChiamata) throw Object.assign(new Error("strumento assente"), { code: "tool_error" });
       p = await chiama("notaio_timbra_impronta", { project, impronta: ultima.impronta, n_voci: ultima.n, project_name: progetto || undefined });
     } catch (e) {
-      if (NON_RIPROVARE.has(e && e.code) && e.code !== "not_in_manifest") throw e;
+      // Uno strumento che il notaio pubblicato non ha ancora può tornare come
+      // not_in_manifest o blocked_by_policy: in quei casi si prova la chiusura semplice.
+      if (NON_RIPROVARE.has(e && e.code) && e.code !== "not_in_manifest" && e.code !== "blocked_by_policy") throw e;
       // Notaio più vecchio, senza lo strumento in una chiamata: chiusura senza apertura,
       // con lo stesso sid che il notaio nuovo calcolerebbe (nessuna seduta resta aperta).
       via = "notaio_timbra_end";

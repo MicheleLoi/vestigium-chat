@@ -54,16 +54,22 @@ const registroSimulato = () => {
   };
   // Notaio simulato: lo stesso contratto del connettore MCP (listTools, callTool → payload).
   const modo = location.hash.slice(1) || "mcp-nuovo";
-  const strumenti = modo === "mcp-vecchio"
+  const strumenti = modo === "mcp-vecchio" || modo === "mcp-bloccato"
     ? ["notaio_timbra_end", "notaio_ultima_impronta"]
     : ["notaio_timbra_impronta", "notaio_timbra_end", "notaio_ultima_impronta"];
   const presso = new Map(); // progetto -> ultima impronta testimoniata
   window.__chiamate = [];
   const mcp = {
-    listTools: async () => ({ servers: [{ server: "mhc-h", kind: "connector", authStatus: "connected", tools: strumenti.map((name) => ({ name })) }] }),
+    // Prima del primo uso Claude elenca gli strumenti dichiarati dalla pagina, con authStatus "unknown".
+    listTools: async () => (modo === "mcp-bloccato"
+      ? { servers: [{ server: "mhc-h", kind: "connector", authStatus: "unknown", tools: ["notaio_timbra_impronta", "notaio_timbra_end", "notaio_ultima_impronta"].map((name) => ({ name })) }] }
+      : { servers: [{ server: "mhc-h", kind: "connector", authStatus: "connected", tools: strumenti.map((name) => ({ name })) }] }),
     callTool: async (server, tool, input) => {
       window.__chiamate.push({ server, tool, input: JSON.parse(JSON.stringify(input || {})) });
-      if (!strumenti.includes(tool)) return { content: [], payload: { error: "unknown_tool", tool } };
+      if (!strumenti.includes(tool)) {
+        if (modo === "mcp-bloccato") throw Object.assign(new Error("blocked"), { code: "blocked_by_policy" });
+        return { content: [], payload: { error: "unknown_tool", tool } };
+      }
       if (tool === "notaio_ultima_impronta") {
         const r = presso.get(input.project);
         return { content: [], payload: r ? { found: true, head_commit: r.impronta, ended_ts: r.ended_ts, chain_head: r.chain_head } : { found: false } };
@@ -221,6 +227,15 @@ controlla(cv.length === 1 && cv[0].tool === "notaio_timbra_end", "senza lo strum
 controlla(cv[0] && cv[0].input.sid === sidAtteso && cv[0].input.export_sha256 === u1 && cv[0].input.head_commit === u1,
   "con lo stesso sid che calcola il server (VC- + sha256(progetto + a capo + impronta))");
 await pv.close();
+
+console.log("Notaio vecchio che Claude segnala come «bloccato» (caso visto sulla pagina vera):");
+const pb = await apri("mcp-bloccato");
+await pb.waitForSelector("text=Connettore del notaio");
+await pb.getByRole("button", { name: "Ancora l'ultima voce al notaio" }).click();
+await pb.waitForSelector("text=Il notaio ha testimoniato la voce N. 1");
+const cb = await pb.evaluate(() => window.__chiamate.map((c) => c.tool));
+controlla(cb[0] === "notaio_timbra_impronta" && cb.includes("notaio_timbra_end"), "prova lo strumento nuovo, riceve blocked_by_policy e passa alla chiusura semplice");
+await pb.close();
 
 console.log("Pagina senza connettore:");
 const ps = await apri("senza-mcp");
