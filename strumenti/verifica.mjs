@@ -33,7 +33,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (!file) { console.error("Uso: node strumenti/verifica.mjs giornale.json"); process.exit(2); }
   const esito = verifica(JSON.parse(readFileSync(file, "utf8")));
   if (esito.integra) {
-    console.log(`Catena integra: ${esito.voci} voci.`);
+    console.log(`Catena integra: ${esito.voci} ${esito.voci === 1 ? "voce" : "voci"}.`);
     console.log(`Impronta dell'ultima voce: ${esito.ultima}`);
   } else {
     console.log("Catena NON integra:");
