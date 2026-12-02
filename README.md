@@ -14,19 +14,19 @@ Vestigium («traccia», in latino) tiene la traccia del lavoro fatto con un assi
 |---|---|
 | [`INSTALLAZIONE.md`](INSTALLAZIONE.md) | Per chi vuole provarlo: collegare il notaio, creare la pagina, lavorare |
 | [`SPECIFICA.md`](SPECIFICA.md) | Il formato `vestigium-chat/1`, indipendente dalla piattaforma: proposte, Giornale, impronta, esportazione |
-| [`claude/vestigium.html`](claude/vestigium.html) | La pagina per Claude: proposte, «Metti agli atti», Giornale, verifica della catena, esportazione, ancoraggio e verifica col notaio |
-| [`claude/ISTRUZIONI-ASSISTENTE.md`](claude/ISTRUZIONI-ASSISTENTE.md) | Che cosa dire a Claude perché depositi le proposte nella pagina |
+| [`claude/vestigium.html`](claude/vestigium.html) | La pagina per Claude: proposte, «Metti agli atti», Giornale, verifica della catena, esportazione, ricevute del notaio |
+| [`claude/ISTRUZIONI-ASSISTENTE.md`](claude/ISTRUZIONI-ASSISTENTE.md) | Che cosa dire a Claude perché depositi le proposte nella pagina e ancori al notaio |
 | [`chatgpt/PER-CHATGPT.md`](chatgpt/PER-CHATGPT.md) | L'incarico da dare a ChatGPT per costruire l'equivalente sulla sua piattaforma |
 | [`strumenti/verifica.mjs`](strumenti/verifica.mjs) | Verifica un Giornale esportato, da qualunque piattaforma: `node strumenti/verifica.mjs giornale.json` |
 | [`esempi/giornale-esempio.json`](esempi/giornale-esempio.json) | Un Giornale di due voci, con impronte corrette |
 
 ## Usarlo su Claude
 
-1. Chiedi a Claude di pubblicare `claude/vestigium.html` come pagina (Artifact) con le funzioni `db`, `user` e `downloads`, e con la regola di accesso «legge chi può modificare, scrive solo il proprietario». Una pagina per progetto. Per i pulsanti del notaio aggiungi la funzione `mcp` con il connettore del notaio (il nome con cui lo vedi in Claude) e gli strumenti `notaio_timbra_impronta`, `notaio_timbra_end`, `notaio_ultima_impronta`. Con il connettore collegato basta dire «Installa Vestigium per il progetto X» (vedi `INSTALLAZIONE.md`).
-2. Chiedi a Claude di scrivere il nome del progetto nel documento `impostazioni/progetto` (campo `nome`).
+1. Chiedi a Claude di pubblicare `claude/vestigium.html` come pagina (Artifact) con le funzioni `db`, `user` e `downloads`, e con la regola di accesso «legge chi può modificare, scrive solo il proprietario». Una pagina per progetto. Con il connettore del notaio collegato basta dire «Installa Vestigium per il progetto X» (vedi `INSTALLAZIONE.md`).
+2. Chiedi a Claude di scrivere il nome del progetto nel documento `impostazioni/progetto` (campo `nome`) e la catena presso il notaio (campo `notaio`, per esempio `vestigium-chat:nome-progetto`).
 3. Da' a Claude le istruzioni di `claude/ISTRUZIONI-ASSISTENTE.md` con l'indirizzo della tua pagina.
 4. Quando una proposta compare sulla pagina: «Metti agli atti», poi «Conferma». Oppure «Rifiuta».
-5. Quando vuoi fissare la data: «Ancora l'ultima voce al notaio». Ogni tanto: «Scarica il Giornale (JSON)».
+5. Quando vuoi fissare la data, scrivi a Claude: «Ancora Vestigium al notaio». Ogni tanto: «Scarica il Giornale (JSON)».
 
 La pagina resta privata finché non la condividi.
 
@@ -44,8 +44,10 @@ Prototipo del 2 dicembre 2026. Provato su situazioni costruite:
 
 - Sulla pagina vera, su claude.ai: una proposta di prova messa agli atti con un clic dal proprietario; voce 1 letta dal database con l'impronta giusta; Giornale scaricato su Windows (751 byte) con la stessa impronta, verificato con `verifica()`. Questa prova ha trovato un difetto del verificatore su Windows (da riga di comando non stampava niente e usciva con 0), corretto.
 
-- Il collegamento al notaio (avviso sperimentale, «Ancora», «Verifica col notaio», ricevute in `ancore/`), con un notaio simulato nella stessa prova: 14 controlli in più, compresi il ripiego su `notaio_timbra_end` per un notaio senza lo strumento nuovo e la pagina senza connettore. Lato notaio, gli strumenti `notaio_timbra_impronta`, `vestigium_installa`, `vestigium_istruzioni` e l'accesso con il link via email sono nel ramo `claude/vestigium-chat-notaio` di MHC-H, provati con le sue prove automatiche ma non ancora pubblicati sul server.
+- Le ricevute del notaio sulla pagina, con un registro simulato: voce non ancorata, ultima voce testimoniata, ricevuta coerente con la catena del notaio, ricevuta alterata segnalata.
+- **Sulla pagina vera, con il notaio vero (2 dicembre 2026):** voce 2 messa agli atti con un clic, catena integra al verificatore indipendente, impronta ancorata dall'assistente con `notaio_timbra_end` (nessuna seduta rimasta aperta), ricevuta salvata sulla pagina. La chiamata fatta dalla pagina stessa è stata rifiutata da Claude (`blocked_by_policy`): per questo l'ancoraggio passa dalla chat.
+- Lato notaio, `notaio_timbra_impronta`, `vestigium_installa`, `vestigium_istruzioni` e l'accesso con il link via email sono nel ramo `claude/vestigium-chat-notaio` di MHC-H, provati con le sue prove automatiche ma non ancora pubblicati sul server.
 
-Non ancora provato: che una chat normale di claude.ai (non Claude Code) possa creare la pagina e scriverci; i pulsanti del notaio sulla pagina vera con il connettore vero; l'uso vero su un progetto reale; due clic contemporanei da due schede.
+Non ancora provato: che una chat normale di claude.ai (non Claude Code) possa creare la pagina, scriverci e ancorare; l'uso vero su un progetto reale; due clic contemporanei da due schede.
 
 È una versione leggera di Vestigium, l'applicazione per computer che segue una cartella di lavoro con Git. Questa non segue file: tiene solo proposte e Giornale.

@@ -163,85 +163,39 @@ controlla((await page.textContent(".sperimentale")).includes("Servizio speriment
 controlla((await page.textContent("#email")) === "m.loi@icloud.com", "l'indirizzo per l'interesse è m.loi@icloud.com");
 controlla((await page.textContent(".sperimentale")).includes("euro al mese"), "l'invito chiede quanti euro al mese");
 
-console.log("Notaio (connettore che ha lo strumento in una chiamata):");
-await page.waitForSelector("text=Connettore del notaio: «mhc-h»");
-controlla((await page.textContent("#stato-notaio")).includes("vestigium-chat:prova"), "il progetto presso il notaio è vestigium-chat:prova");
-await page.getByRole("button", { name: "Verifica col notaio" }).click();
-await page.waitForSelector("text=Il notaio non ha ancora nessuna impronta per questo progetto.");
-controlla(true, "prima dell'ancoraggio il notaio non ha niente");
-await page.getByRole("button", { name: "Ancora l'ultima voce al notaio" }).click();
-await page.waitForSelector("text=Il notaio ha testimoniato la voce N. 2");
-const c1 = await page.evaluate(() => window.__chiamate.filter((c) => c.tool.startsWith("notaio_timbra")));
-controlla(c1.length === 1 && c1[0].tool === "notaio_timbra_impronta" && c1[0].input.impronta === v2.impronta && c1[0].input.n_voci === 2,
-  "una sola chiamata, notaio_timbra_impronta con l'impronta della voce 2");
-const r2 = await page.evaluate(() => window.__store.get("ancore/voce-000002"));
-controlla(r2 && r2.chain_head === "c".repeat(64) && r2.ended_ts === "2026-12-02T22:00:00Z" && r2.confermata_da === undefined && r2.chiesta_da === "u_prova",
-  "la ricevuta è salvata in ancore/voce-000002, con la data del notaio");
-await page.waitForSelector("text=Testimoniata dal notaio");
-controlla(true, "la voce 2 mostra «Testimoniata dal notaio»");
-await page.getByRole("button", { name: "Ancora l'ultima voce al notaio" }).click();
-await page.waitForSelector("text=Il notaio aveva già questa impronta");
-controlla(true, "un secondo ancoraggio della stessa impronta è un replay, non un errore");
-await page.getByRole("button", { name: "Verifica col notaio" }).click();
-await page.waitForSelector("text=Il notaio ha l'ultima voce, N. 2");
-controlla(true, "la verifica col notaio dice che coincide");
+console.log("Notaio (ricevute salvate dall'assistente):");
+await page.waitForSelector("text=Ancora Vestigium al notaio");
+controlla((await page.textContent("#stato-notaio")).includes("vestigium-chat:prova"), "la pagina mostra la catena presso il notaio, vestigium-chat:prova");
+controlla((await page.textContent("#ultima-ancora")) === "Nessuna voce ancora testimoniata dal notaio.", "prima della ricevuta: nessuna voce testimoniata");
+// L'assistente ancora la voce 1 e salva la ricevuta, come da ISTRUZIONI-ASSISTENTE.
+const { createHash } = await import("node:crypto");
+const ricevuta = (v, prev = "") => ({ n: v.n, impronta: v.impronta, progetto_notaio: "vestigium-chat:prova", sid: "VC-" + v.impronta.slice(0, 24),
+  prev_session_hash: prev, chain_head: createHash("sha256").update(prev + v.impronta).digest("hex"), ended_ts: "2026-12-02T22:00:00Z",
+  esito: "closed", via: "notaio_timbra_end", chiesta: "2026-12-02T22:00:00Z", chiesta_da: "assistente-claude" });
+const r1 = ricevuta(v1);
+await page.evaluate((r) => { window.__store.set("ancore/voce-000001", r); window.__notifica(); }, r1);
+await page.waitForSelector("text=Ultima voce testimoniata: N. 1. Le voci successive non sono ancora ancorate.");
+controlla(true, "ricevuta della voce 1 con due voci nel Giornale: la 2 risulta non ancorata");
+const r2 = ricevuta(v2, r1.chain_head);
+await page.evaluate((r) => { window.__store.set("ancore/voce-000002", r); window.__notifica(); }, r2);
+await page.waitForSelector("text=Ricevuta coerente con la catena del notaio.");
+controlla((await page.textContent("#ultima-ancora")).startsWith("L'ultima voce (N. 2) è testimoniata dal notaio"), "ricevuta della voce 2: l'ultima voce è testimoniata, ricevuta coerente");
+controlla(await page.locator("text=Testimoniata dal notaio il").count() === 2, "le due voci mostrano «Testimoniata dal notaio»");
+await page.evaluate((r) => { window.__store.set("ancore/voce-000002", { ...r, chain_head: "f".repeat(64) }); window.__notifica(); }, r2);
+await page.waitForSelector("text=Attenzione: la ricevuta non torna con la catena del notaio.");
+controlla(true, "una ricevuta alterata è segnalata");
+await page.evaluate((r) => { window.__store.set("ancore/voce-000002", r); window.__notifica(); }, r2);
+await page.waitForSelector("text=Ricevuta coerente con la catena del notaio.");
+controlla(await page.evaluate(() => window.__chiamate.length) === 0, "la pagina non chiama mai il connettore");
 
 console.log("Manomissione:");
 await page.evaluate(() => { const v = window.__store.get("giornale/voce-000001"); v.testo = "Testo cambiato dopo."; window.__store.set("giornale/voce-000001", v); window.__notifica(); });
 await page.waitForSelector("text=Attenzione: la catena non torna.");
 controlla(await page.locator(".stato-voce.ko").count() >= 1, "la pagina segnala in rosso la voce alterata");
-controlla(await page.getByRole("button", { name: "Ancora l'ultima voce al notaio" }).isDisabled(), "con la catena rotta non si può ancorare");
+
 
 await page.screenshot({ path: join(qui, "..", "..", "prova-pagina.png"), fullPage: true });
 
-// Seconda e terza apertura: notaio vecchio (senza lo strumento in una chiamata) e pagina senza connettore.
-const { createHash } = await import("node:crypto");
-async function apri(modo) {
-  const p = await browser.newPage({ viewport: { width: 900, height: 1200 } });
-  p.on("pageerror", (e) => erroriConsole.push(modo + ": " + String(e)));
-  await p.addInitScript(registroSimulato);
-  await p.route("https://vestigium.prova/", (r) => r.fulfill({ contentType: "text/html; charset=utf-8",
-    body: "<!doctype html><html><head><meta charset=utf-8></head><body>" + pagina + "</body></html>" }));
-  await p.goto("https://vestigium.prova/#" + modo);
-  await p.evaluate(() => {
-    window.__store.set("impostazioni/progetto", { nome: "Città d'arte" });
-    window.__store.set("proposte/q1", { titolo: "Unica", testo: "Una voce.", proponente: "assistente-claude", creata: "2026-12-02T20:00:00Z", stato: "aperta" });
-    window.__notifica();
-  });
-  await p.locator("article", { hasText: "Unica" }).getByRole("button", { name: "Metti agli atti" }).click();
-  await p.getByRole("button", { name: "Conferma: metti agli atti" }).click();
-  await p.waitForSelector("text=Catena integra: 1 voce verificata nel browser.");
-  return p;
-}
-
-console.log("Notaio vecchio (solo chiusura):");
-const pv = await apri("mcp-vecchio");
-await pv.waitForSelector("text=Connettore del notaio");
-controlla((await pv.textContent("#stato-notaio")).includes("vestigium-chat:citta-d-arte"), "il nome del progetto diventa vestigium-chat:citta-d-arte");
-await pv.getByRole("button", { name: "Ancora l'ultima voce al notaio" }).click();
-await pv.waitForSelector("text=Il notaio ha testimoniato la voce N. 1");
-const cv = await pv.evaluate(() => window.__chiamate.filter((c) => c.tool.startsWith("notaio_timbra")));
-const u1 = await pv.evaluate(() => window.__store.get("giornale/voce-000001").impronta);
-const sidAtteso = "VC-" + createHash("sha256").update("vestigium-chat:citta-d-arte\n" + u1).digest("hex").slice(0, 24);
-controlla(cv.length === 1 && cv[0].tool === "notaio_timbra_end", "senza lo strumento nuovo usa solo notaio_timbra_end (nessuna apertura)");
-controlla(cv[0] && cv[0].input.sid === sidAtteso && cv[0].input.export_sha256 === u1 && cv[0].input.head_commit === u1,
-  "con lo stesso sid che calcola il server (VC- + sha256(progetto + a capo + impronta))");
-await pv.close();
-
-console.log("Notaio vecchio che Claude segnala come «bloccato» (caso visto sulla pagina vera):");
-const pb = await apri("mcp-bloccato");
-await pb.waitForSelector("text=Connettore del notaio");
-await pb.getByRole("button", { name: "Ancora l'ultima voce al notaio" }).click();
-await pb.waitForSelector("text=Il notaio ha testimoniato la voce N. 1");
-const cb = await pb.evaluate(() => window.__chiamate.map((c) => c.tool));
-controlla(cb[0] === "notaio_timbra_impronta" && cb.includes("notaio_timbra_end"), "prova lo strumento nuovo, riceve blocked_by_policy e passa alla chiusura semplice");
-await pb.close();
-
-console.log("Pagina senza connettore:");
-const ps = await apri("senza-mcp");
-await ps.waitForSelector("text=Il collegamento diretto al notaio non è attivo in questa pagina.");
-controlla(await ps.locator("#azioni-notaio").isHidden(), "i pulsanti del notaio non compaiono; il resto funziona");
-await ps.close();
 controlla(erroriConsole.length === 0, "nessun errore di script" + (erroriConsole.length ? ": " + erroriConsole.join("; ") : ""));
 await browser.close();
 console.log(fallite ? `\n${fallite} controlli falliti.` : "\nTutti i controlli superati.");

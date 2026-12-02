@@ -10,7 +10,7 @@ Una pagina tua, nel tuo account Claude, con:
 
 - **Da decidere:** le proposte che Claude deposita;
 - **Giornale del lavoro:** le voci che hai messo agli atti con un clic, legate in una catena di impronte SHA-256;
-- **Notaio:** un pulsante che manda al notaio l'impronta dell'ultima voce. Il notaio ne testimonia la data. Un altro pulsante controlla che il Giornale non sia cambiato da allora.
+- **Notaio:** quando scrivi a Claude «Ancora Vestigium al notaio», Claude manda al notaio l'impronta dell'ultima voce e il notaio ne testimonia la data. La pagina mostra la ricevuta e controlla che sia coerente.
 
 Non si installa niente sul computer. La conversazione non viene conservata: resta solo la traccia.
 
@@ -33,9 +33,9 @@ In una chat nuova, con il connettore attivo, scrivi:
 
 > Installa Vestigium per il progetto *Nome del progetto*.
 
-Claude chiede al notaio la pagina (`vestigium_installa`) e la pubblica nel tuo account, con il permesso di usare il connettore del notaio. Poi scrive il nome del progetto nella pagina e ti dà il link. Una pagina per progetto. Solo tu puoi mettere agli atti.
+Claude chiede al notaio la pagina (`vestigium_installa`) e la pubblica nel tuo account. Poi scrive nella pagina il nome del progetto e la catena presso il notaio, e ti dà il link. Una pagina per progetto. Solo tu puoi mettere agli atti.
 
-**Senza connettore** puoi scrivere invece: «Pubblica come pagina il file `claude/vestigium.html` di github.com/MicheleLoi/vestigium-chat, seguendo il README». Funziona tutto tranne i pulsanti del notaio.
+**Senza connettore** puoi scrivere invece: «Pubblica come pagina il file `claude/vestigium.html` di github.com/MicheleLoi/vestigium-chat, seguendo il README». Funziona tutto tranne l'ancoraggio al notaio.
 
 ## 3. Lavora
 
@@ -43,8 +43,8 @@ Quando lavori sul progetto, di' a Claude: «Il registro Vestigium di questo prog
 
 - Chiedi: «proponi una voce su…». La proposta compare nella pagina.
 - Sulla pagina: **Metti agli atti**, poi **Conferma**. Oppure **Rifiuta**.
-- Quando vuoi fissare la data (a fine giornata, dopo una scelta importante): **Ancora l'ultima voce al notaio**. La prima volta Claude ti chiede il permesso di far usare il connettore alla pagina.
-- **Verifica col notaio** dice se l'ultima impronta presso il notaio coincide con l'ultima voce.
+- Quando vuoi fissare la data (a fine giornata, dopo una scelta importante), scrivi a Claude: **«Ancora Vestigium al notaio»**. Claude ti dice la data del notaio e la ricevuta compare sulla pagina.
+- **«Verifica Vestigium col notaio»**: Claude controlla se l'ultima impronta presso il notaio coincide con l'ultima voce.
 - **Scarica il Giornale (JSON)** ti dà la tua copia. Chiunque può verificarla con `node strumenti/verifica.mjs giornale.json`.
 
 ## Che cosa vede chi gestisce il notaio
@@ -56,5 +56,6 @@ La tua email (per l'accesso), il nome della catena (`vestigium-chat:` seguito da
 - **L'accesso al notaio con il solo link via email.** È scritto e provato con un Supabase simulato (link copiato, indirizzo d'arrivo, codice), ma non ancora pubblicato sul server né provato con un'email vera.
 
 - **Che una chat normale di claude.ai possa creare la pagina e scriverci.** Finora la pagina è stata pubblicata e riempita da Claude Code. È la prima cosa da verificare: se la tua chat non ci riesce, Claude deve dirtelo, e Vestigium in chat per ora non funziona lì.
-- **I pulsanti del notaio sulla pagina vera.** Sono stati provati in un browser con un notaio simulato. Non ancora su claude.ai con il connettore vero.
-- **Lo strumento `notaio_timbra_impronta`**, che ancora con una chiamata sola, è scritto e provato ma non ancora pubblicato sul server. Finché manca, la pagina usa la chiusura semplice che il notaio ha già, e il risultato è lo stesso. Anche `vestigium_installa` e `vestigium_istruzioni` arrivano con quella pubblicazione: fino ad allora usa la strada «senza connettore» del punto 2.
+- **Lo strumento `notaio_timbra_impronta`**, che ancora con una chiamata sola, è scritto e provato ma non ancora pubblicato sul server. Finché manca, Claude usa la chiusura semplice che il notaio ha già, e il risultato è lo stesso. Anche `vestigium_installa` e `vestigium_istruzioni` arrivano con quella pubblicazione: fino ad allora usa la strada «senza connettore» del punto 2.
+
+Provato il 2 dicembre 2026 sulla pagina vera, da Claude Code: proposta, messa agli atti con un clic, catena integra al verificatore indipendente, ancoraggio fatto dall'assistente con il notaio vero (nessuna seduta rimasta aperta), ricevuta sulla pagina. La chiamata al notaio fatta **dalla pagina** è stata invece rifiutata da Claude: per questo l'ancoraggio passa dalla chat.
