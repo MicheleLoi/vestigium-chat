@@ -33,6 +33,12 @@ ChatGPT costruisce la sua versione sulla sua piattaforma, seguendo `chatgpt/PER-
 
 ## Stato
 
-Prototipo del 2 dicembre 2026. Provato su una situazione di prova: la pagina pubblicata su Claude, una proposta depositata, le regole di accesso controllate (chi non è il proprietario non legge niente), il verificatore sull'esempio intatto e su una copia alterata, le impronte del browser uguali a quelle del verificatore. Non ancora provato nell'uso vero. Il collegamento diretto al notaio non c'è ancora: per ora l'impronta si copia.
+Prototipo del 2 dicembre 2026. Provato su situazioni costruite:
+
+- `prove/prova-pagina.mjs` apre la pagina in Chromium con un registro simulato e controlla 18 punti: seconda conferma prima di scrivere, voce 1 con «prec» di zeri, voce 2 legata alla 1, rifiuto, esportazione confermata dal verificatore indipendente, manomissione segnalata in rosso, nessun errore di script. Uso: `node prove/prova-pagina.mjs` (richiede Playwright).
+- La pagina pubblicata su Claude con una proposta depositata; le regole di accesso controllate (chi non è il proprietario non legge niente).
+- Il verificatore sull'esempio intatto e su una copia alterata.
+
+Non ancora provato nell'uso vero, e non provato il caso di due clic contemporanei da due schede. Il collegamento diretto al notaio non c'è: per ora l'impronta si copia.
 
 È una versione leggera di Vestigium, l'applicazione per computer che segue una cartella di lavoro con Git. Questa non segue file: tiene solo proposte e Giornale.
