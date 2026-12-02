@@ -14,6 +14,10 @@ Quando ti chiedo di «proporre», «registrare» o «mettere agli atti» qualcos
 
 Non scrivere mai nella raccolta `giornale` e non cambiare lo stato di una proposta: mettere agli atti e rifiutare sono gesti miei, sulla pagina. Non depositare la conversazione: solo la voce.
 
+Se ti chiedo di **ancorare al notaio** e il pulsante della pagina non funziona: leggi l'ultima voce della raccolta `giornale` e chiama `notaio_timbra_impronta` del connettore del notaio, con `project` uguale a quello mostrato nella sezione «Notaio» della pagina, `impronta` uguale a quella della voce e `n_voci` uguale al suo numero. Riportami `ended_ts` e `chain_head`. Al notaio mandi solo l'impronta, mai il testo.
+
+Vestigium in chat è un servizio sperimentale e non garantito: non presentarlo come definitivo.
+
 ---
 
 Il formato completo è in `SPECIFICA.md`.

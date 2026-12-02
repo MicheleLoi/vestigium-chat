@@ -32,6 +32,7 @@
   --accent: #7db4dc; --accent-fg: #0b1620; --accent-soft: #1b2a37;
   --ok: #5cc28d; --warn: #e0a84a; --bad: #f08a80; color-scheme: dark;
 }
+[hidden] { display: none !important; }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
 .wrap { max-width: 760px; margin: 0 auto; padding-block: 28px 56px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
@@ -66,6 +67,14 @@ ol.giornale { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; bo
 .catena p { margin: 0; }
 .testa { font-family: var(--font-mono); font-size: 0.8rem; overflow-wrap: anywhere; }
 .nota { color: var(--muted); font-size: 0.82rem; margin: 0; }
+.sperimentale { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 8px; padding: 12px 14px; display: grid; gap: 8px; font-size: 0.88rem; }
+.sperimentale p { margin: 0; max-width: 66ch; }
+.email { font-family: var(--font-mono); font-size: 0.85rem; user-select: all; overflow-wrap: anywhere; }
+button.piccolo { padding: 2px 10px; font-size: 0.8rem; margin-left: 4px; }
+.notaio-ok { color: var(--ok); }
+.notaio-warn { color: var(--warn); }
+.notaio-ko { color: var(--bad); }
+.ancorata { color: var(--ok); }
 @media (max-width: 480px) {
   .voce { grid-template-columns: 1fr; }
 }
@@ -80,6 +89,10 @@ ol.giornale { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; bo
     <h1 id="titolo">Vestigium</h1>
     <p class="sub">L'assistente propone, tu metti agli atti. Ogni voce del Giornale è legata alla precedente da un'impronta SHA-256; il notaio, quando lo colleghi, ne testimonia la data.</p>
     <p class="nota" id="stato-connessione">Collegamento al registro in corso…</p>
+    <div class="sperimentale" role="note">
+      <p><strong>Servizio sperimentale, non garantito.</strong> Vestigium in chat e il notaio sono offerti così come sono: possono cambiare, interrompersi o non essere disponibili, senza preavviso. Scarica ogni tanto il Giornale (JSON): è la tua copia.</p>
+      <p>Ti interesserebbe un servizio di notaio stabile? Scrivi a <span class="email" id="email">m.loi@icloud.com</span><button type="button" class="piccolo" id="b-email">Copia indirizzo</button> e di' quanti euro al mese saresti disposto a pagare.</p>
+    </div>
   </header>
 
   <section aria-labelledby="h-proposte">
@@ -108,6 +121,19 @@ ol.giornale { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; bo
       <p class="nota" id="esito-azione" aria-live="polite"></p>
     </div>
   </section>
+
+  <section aria-labelledby="h-notaio">
+    <h2 id="h-notaio">Notaio</h2>
+    <div class="catena">
+      <p id="stato-notaio">Controllo il collegamento al notaio…</p>
+      <p class="nota" id="ultima-ancora"></p>
+      <div class="azioni" id="azioni-notaio" hidden>
+        <button id="b-ancora" class="primario" type="button">Ancora l'ultima voce al notaio</button>
+        <button id="b-verifica-notaio" type="button">Verifica col notaio</button>
+      </div>
+      <p class="nota" id="esito-notaio" aria-live="polite"></p>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -116,7 +142,10 @@ const FORMATO = "vestigium-chat/1";
 const ZERO = "0".repeat(64);
 const tabId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
 
-let db = null, user = null, downloads = null;
+let db = null, user = null, downloads = null, mcp = null;
+let notaio = null;         // nome del connettore del notaio, come lo vede chi guarda
+let ancore = new Map();    // n -> ricevuta del notaio salvata in ancore/
+let impostazioni = {};
 let proposte = [];         // documenti in proposte/
 let voci = [];             // documenti in giornale/, ordinati per n
 let progetto = "";
@@ -204,6 +233,10 @@ function render() {
     corpo.append(meta);
     corpo.append(el("p", "testo", str(v.testo)));
     corpo.append(el("span", "impronta", "impronta " + str(v.impronta)));
+    const a = ancore.get(v.n);
+    if (a && a.impronta === v.impronta) {
+      corpo.append(el("span", "stato-voce ancorata", "Testimoniata dal notaio" + (a.ended_ts ? " il " + fmtData(a.ended_ts) : "")));
+    }
     if (verifica.has(v.n)) {
       corpo.append(el("span", "stato-voce " + (verifica.get(v.n) ? "ok" : "ko"),
         verifica.get(v.n) ? "Impronta verificata" : "Impronta non corrispondente: la voce o la catena è stata alterata"));
@@ -213,6 +246,7 @@ function render() {
   }
   const ultima = voci[voci.length - 1];
   $("testa").textContent = ultima ? str(ultima.impronta) : "—";
+  renderNotaio();
 }
 
 async function verificaCatena() {
@@ -281,6 +315,142 @@ async function rifiuta(pid) {
   } finally { inAttesa.delete(pid); render(); }
 }
 
+
+// --- Notaio (connettore MCP di chi guarda la pagina) ----------------------
+const MSG_MCP = {
+  server_not_connected: "Il connettore del notaio non è collegato al tuo account Claude. Aggiungilo in Impostazioni → Connettori (vedi INSTALLAZIONE.md).",
+  needs_reauth: "Il connettore del notaio chiede di accedere di nuovo: Impostazioni → Connettori.",
+  selection_required: "Claude deve sapere quale connettore usare: scegli quello del notaio quando te lo chiede.",
+  not_granted: "Non hai permesso a questa pagina di usare il connettore del notaio.",
+  capability_disabled: "In questa vista la pagina non può usare i connettori.",
+  server_unavailable: "Il notaio non risponde in questo momento. Riprova più tardi.",
+  server_not_found: "Il connettore del notaio non esiste più nel tuo account.",
+  not_in_manifest: "Questa pagina è stata pubblicata senza il permesso per questo strumento del notaio.",
+  blocked_by_policy: "La tua organizzazione blocca questo strumento.",
+};
+const NON_RIPROVARE = new Set(Object.keys(MSG_MCP));
+const msgErrore = (e) => MSG_MCP[e && e.code] || ("Il notaio non ha risposto come previsto" + (e && e.message ? ": " + e.message : "."));
+const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const progettoNotaio = () => str(impostazioni.notaio) || (progetto ? "vestigium-chat:" + slug(progetto) : "");
+const catenaIntegra = () => voci.length > 0 && voci.every((v) => verifica.get(v.n) === true);
+let notaioOccupato = false;
+let strumentiNotaio = new Set(), statoNotaio = "unknown";
+
+function esitoNotaio(testo, classe) {
+  const p = $("esito-notaio");
+  p.textContent = testo;
+  p.className = "nota" + (classe ? " " + classe : "");
+}
+
+function renderNotaio() {
+  if (notaio) {
+    $("stato-notaio").textContent = statoNotaio === "needs_reauth"
+      ? MSG_MCP.needs_reauth
+      : "Connettore del notaio: «" + notaio + "». Progetto presso il notaio: "
+        + (progettoNotaio() || "manca il nome del progetto: chiedi all'assistente di scriverlo in impostazioni/progetto") + ".";
+  }
+  const az = $("azioni-notaio");
+  az.hidden = !notaio;
+  $("b-ancora").disabled = !notaio || notaioOccupato || !db || !catenaIntegra() || !progettoNotaio();
+  $("b-verifica-notaio").disabled = !notaio || notaioOccupato || !progettoNotaio();
+  const ultima = voci[voci.length - 1];
+  const a = ultima && ancore.get(ultima.n);
+  const tutte = [...ancore.values()].sort((x, y) => y.n - x.n);
+  $("ultima-ancora").textContent = !voci.length ? "" :
+    a && a.impronta === ultima.impronta
+      ? "L'ultima voce (N. " + ultima.n + ") è ancorata" + (a.ended_ts ? ": testimoniata il " + fmtData(a.ended_ts) + "." : ".")
+      : tutte.length
+        ? "Ultima voce ancorata: N. " + tutte[0].n + ". Le voci successive non sono ancora testimoniate."
+        : "Nessuna voce ancora testimoniata dal notaio.";
+}
+
+async function trovaNotaio() {
+  if (!mcp) {
+    $("stato-notaio").textContent = "Il collegamento diretto al notaio non è attivo in questa pagina. Copia l'impronta e chiedi all'assistente di ancorarla con il connettore del notaio.";
+    return;
+  }
+  try {
+    const elenco = await mcp.listTools();
+    const servers = (elenco.servers || []).filter((x) => x.kind !== "artifact");
+    const conNotaio = servers.find((x) => (x.tools || []).some((t) => /^notaio_/.test(t.name)));
+    const scelto = conNotaio || servers[0];
+    if (!scelto) {
+      $("stato-notaio").textContent = "Questa pagina non dichiara il connettore del notaio. Copia l'impronta e chiedi all'assistente di ancorarla.";
+      return;
+    }
+    notaio = scelto.server;
+    statoNotaio = scelto.authStatus || "unknown";
+    strumentiNotaio = new Set((scelto.tools || []).map((t) => t.name));
+  } catch (e) {
+    $("stato-notaio").textContent = msgErrore(e);
+  }
+  renderNotaio();
+}
+
+async function chiama(tool, input) {
+  const r = await mcp.callTool(notaio, tool, input);
+  const p = r && r.payload;
+  if (p && typeof p === "object" && p.error) { const err = new Error(p.detail || p.error); err.code = "tool_error"; err.payload = p; throw err; }
+  return p;
+}
+
+async function ancora() {
+  const ultima = voci[voci.length - 1];
+  const project = progettoNotaio();
+  if (!notaio || !ultima || notaioOccupato) return;
+  if (!catenaIntegra()) { esitoNotaio("La catena non torna: non la mando al notaio.", "notaio-ko"); return; }
+  notaioOccupato = true; esitoNotaio("Mando al notaio l'impronta della voce N. " + ultima.n + "…"); renderNotaio();
+  try {
+    let p = null, via = "notaio_timbra_impronta";
+    // Se il connettore è collegato e non elenca lo strumento in una chiamata, si va dritti al ripiego.
+    const senzaUnaChiamata = statoNotaio === "connected" && strumentiNotaio.size > 0 && !strumentiNotaio.has("notaio_timbra_impronta");
+    try {
+      if (senzaUnaChiamata) throw Object.assign(new Error("strumento assente"), { code: "tool_error" });
+      p = await chiama("notaio_timbra_impronta", { project, impronta: ultima.impronta, n_voci: ultima.n, project_name: progetto || undefined });
+    } catch (e) {
+      if (NON_RIPROVARE.has(e && e.code) && e.code !== "not_in_manifest") throw e;
+      // Notaio più vecchio, senza lo strumento in una chiamata: chiusura senza apertura,
+      // con lo stesso sid che il notaio nuovo calcolerebbe (nessuna seduta resta aperta).
+      via = "notaio_timbra_end";
+      const sid = "VC-" + (await sha256hex(project + "\n" + ultima.impronta)).slice(0, 24);
+      p = await chiama("notaio_timbra_end", { sid, export_sha256: ultima.impronta, head_commit: ultima.impronta,
+        n_new_decisions: ultima.n, machine: "vestigium-chat", project, project_name: progetto || undefined,
+        closed_reason: "user", ratification: "done" });
+    }
+    if (!p || !p.chain_head) throw new Error("ricevuta senza chain_head");
+    const ricevuta = { n: ultima.n, impronta: ultima.impronta, progetto_notaio: project, sid: str(p.sid),
+      chain_head: str(p.chain_head), ended_ts: str(p.ended_ts) || null, esito: str(p.status) || (p.replay ? "already_stamped" : "closed"),
+      via, chiesta: new Date().toISOString(), chiesta_da: user ? await user.id() : null };
+    try { await db.doc("ancore/" + idVoce(ultima.n)).set(ricevuta); } catch (e) { /* la ricevuta resta presso il notaio */ }
+    ancore.set(ultima.n, ricevuta);
+    esitoNotaio((ricevuta.esito === "already_stamped" ? "Il notaio aveva già questa impronta" : "Il notaio ha testimoniato la voce N. " + ultima.n)
+      + (ricevuta.ended_ts ? ", il " + fmtData(ricevuta.ended_ts) : "") + ".", "notaio-ok");
+  } catch (e) {
+    esitoNotaio(msgErrore(e), "notaio-ko");
+  } finally {
+    notaioOccupato = false; render();
+  }
+}
+
+async function verificaNotaio() {
+  const project = progettoNotaio();
+  if (!notaio || notaioOccupato) return;
+  notaioOccupato = true; esitoNotaio("Chiedo al notaio l'ultima impronta che conosce…"); renderNotaio();
+  try {
+    const p = await chiama("notaio_ultima_impronta", { project });
+    if (!p || !p.found) { esitoNotaio("Il notaio non ha ancora nessuna impronta per questo progetto.", "notaio-warn"); return; }
+    const k = voci.findIndex((v) => v.impronta === p.head_commit);
+    const quando = p.ended_ts ? " (testimoniata il " + fmtData(p.ended_ts) + ")" : "";
+    if (k === voci.length - 1) esitoNotaio("Il notaio ha l'ultima voce, N. " + voci[k].n + quando + ". Coincide.", "notaio-ok");
+    else if (k >= 0) esitoNotaio("Il notaio ha la voce N. " + voci[k].n + quando + ". Le voci successive non sono ancora ancorate.", "notaio-warn");
+    else esitoNotaio("L'ultima impronta del notaio per questo progetto non corrisponde a nessuna voce del Giornale: il Giornale è cambiato dopo l'ancoraggio, oppure il progetto presso il notaio è un altro.", "notaio-ko");
+  } catch (e) {
+    esitoNotaio(msgErrore(e), "notaio-ko");
+  } finally {
+    notaioOccupato = false; renderNotaio();
+  }
+}
+
 function esportazione() {
   return {
     formato: FORMATO, progetto, esportato: new Date().toISOString(),
@@ -312,6 +482,13 @@ $("b-copia").addEventListener("click", () => {
     () => { const r = document.createRange(); r.selectNodeContents($("testa")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("esito-azione").textContent = "Impronta selezionata: copiala con Ctrl+C."; });
 });
 $("b-verifica").addEventListener("click", () => verificaCatena());
+$("b-ancora").addEventListener("click", () => ancora());
+$("b-verifica-notaio").addEventListener("click", () => verificaNotaio());
+$("b-email").addEventListener("click", () => {
+  navigator.clipboard.writeText($("email").textContent).then(
+    () => { $("b-email").textContent = "Copiato"; },
+    () => { const r = document.createRange(); r.selectNodeContents($("email")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("b-email").textContent = "Selezionato: Ctrl+C"; });
+});
 $("b-esporta-json").addEventListener("click", () => scarica(nomeFile("json"), JSON.stringify(esportazione(), null, 2)));
 $("b-esporta-md").addEventListener("click", () => scarica(nomeFile("md"), markdown()));
 
@@ -319,8 +496,10 @@ render();
 
 (async () => {
   const c = window.claude;
-  if (!c || !c.use) { $("stato-connessione").textContent = "Apri questa pagina in Claude per usare il registro."; return; }
-  [db, user, downloads] = await Promise.all([c.use("db"), c.use("user"), c.use("downloads")]);
+  if (!c || !c.use) { $("stato-connessione").textContent = "Apri questa pagina in Claude per usare il registro."; $("stato-notaio").textContent = ""; return; }
+  const usa = (n) => Promise.resolve().then(() => c.use(n)).catch(() => null);
+  [db, user, downloads, mcp] = await Promise.all([usa("db"), usa("user"), usa("downloads"), usa("mcp")]);
+  trovaNotaio();
   if (!db) { $("stato-connessione").textContent = "Il registro non è raggiungibile in questa vista. Accedi a Claude e riapri la pagina."; render(); return; }
   const timer = setTimeout(() => { $("stato-connessione").textContent = "Il registro non risponde ancora: i dati potrebbero non essere aggiornati."; }, 10000);
   let pronto = { proposte: false, giornale: false };
@@ -329,7 +508,11 @@ render();
     if (pronto.proposte && pronto.giornale) { clearTimeout(timer); $("stato-connessione").textContent = "Registro collegato."; }
   };
   const errore = () => { clearTimeout(timer); $("stato-connessione").textContent = "Il collegamento al registro si è interrotto. Ricarica la pagina."; };
-  db.doc("impostazioni/progetto").onSnapshot((s) => { progetto = s.exists ? str(s.data().nome) : ""; render(); }, () => {});
+  db.doc("impostazioni/progetto").onSnapshot((s) => { impostazioni = s.exists ? s.data() : {}; progetto = str(impostazioni.nome); render(); }, () => {});
+  db.collection("ancore").onSnapshot((snap) => {
+    ancore = new Map(snap.docs.map((d) => d.data()).filter((a) => typeof a.n === "number").map((a) => [a.n, a]));
+    render();
+  }, () => {});
   db.collection("proposte").onSnapshot((snap) => {
     proposte = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
     fatto("proposte", snap); render();

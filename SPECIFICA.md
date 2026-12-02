@@ -85,7 +85,16 @@ e, per leggerlo, un Markdown con le stesse voci. Il JSON si verifica con `node s
 
 ## 8. Il notaio
 
-L'impronta dell'ultima voce copre, attraverso la catena, tutte le precedenti. Basta mandare al notaio quella, quando si vuole fissare la data: a fine giornata, a fine seduta o dopo una voce importante. Il prototipo mostra l'impronta e la lascia copiare; il collegamento diretto al notaio è il passo successivo.
+L'impronta dell'ultima voce copre, attraverso la catena, tutte le precedenti. Basta mandare al notaio quella, quando si vuole fissare la data: a fine giornata, a fine seduta o dopo una voce importante.
+
+Il notaio di riferimento è MHC-H, raggiunto come connettore MCP (`https://mhc.micheleloi.pro/notaio-mcp/mcp`, accesso OAuth). Ognuno lo usa con il proprio account: il titolare della catena è derivato dall'accesso, mai passato come parametro.
+
+- **Catena presso il notaio:** `project` = `vestigium-chat:` seguito dal nome del progetto ridotto a lettere minuscole, cifre e trattini (senza accenti). Si può fissare un altro valore nel campo `notaio` del documento `impostazioni/progetto`.
+- **Ancorare:** `notaio_timbra_impronta({project, impronta, n_voci})`, una sola chiamata, nessuna seduta aperta. Se il notaio non ha ancora questo strumento: `notaio_timbra_end` con `sid` = `VC-` + i primi 24 caratteri di SHA-256(`project` + a capo + `impronta`), `export_sha256` = `head_commit` = `impronta`, `n_new_decisions` = numero di voci. È lo stesso `sid` che il notaio calcola: le due strade producono la stessa riga, e ripetere è un replay che restituisce la data della prima testimonianza.
+- **Ricevuta:** la pagina la salva in `ancore/voce-NNNNNN` con `n`, `impronta`, `progetto_notaio`, `sid`, `chain_head`, `ended_ts` (l'orologio del notaio), `esito`, `via`, `chiesta`, `chiesta_da`. È una copia di comodo: la prova è presso il notaio.
+- **Verificare:** `notaio_ultima_impronta({project})` restituisce in `head_commit` l'ultima impronta testimoniata. Se coincide con l'ultima voce, il Giornale non è cambiato dopo l'ancoraggio; se coincide con una voce precedente, le successive non sono ancora ancorate; se non coincide con nessuna, il Giornale è stato cambiato o il progetto è un altro.
+
+Il notaio riceve solo impronte e numeri, mai il testo delle voci.
 
 ## 9. Limiti dichiarati
 
