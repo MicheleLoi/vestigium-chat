@@ -16,8 +16,11 @@ Non si installa niente sul computer. La conversazione non viene conservata: rest
 
 ## 1. Collega il notaio (una volta sola)
 
-1. Su claude.ai apri **Impostazioni → Connettori → Aggiungi connettore personalizzato**.
-2. Nome: `mhc-h`. URL: `https://mhc.micheleloi.pro/notaio-mcp/mcp`.
+1. Apri questo link: si apre su claude.ai la finestra «Aggiungi connettore personalizzato», già compilata con nome `mhc-h` e indirizzo `https://mhc.micheleloi.pro/notaio-mcp/mcp`:
+   https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=mhc-h&connectorUrl=https%3A%2F%2Fmhc.micheleloi.pro%2Fnotaio-mcp%2Fmcp
+
+   Dai menu: **Plugin** nella barra laterale a sinistra (non quello dentro Impostazioni) → **Connettori** → **+ Aggiungi** → **Aggiungi connettore personalizzato**, poi scrivi nome e indirizzo.
+2. Controlla nome e indirizzo, premi **Continua**, lascia le impostazioni d'accesso proposte e premi **Aggiungi**.
 3. Premi **Connetti**: si apre la pagina di accesso del notaio. Scegli **Accedi con un codice via email, senza password**, scrivi la tua email e premi **Invia il codice**.
 4. Apri l'email del notaio e clicca il link. Nella pagina di conferma premi **Copia il codice di accesso**, torna alla pagina del notaio, incollalo e premi **Entra**. Se è la prima volta, il tuo account si crea così, senza password. Le tue impronte sono separate da quelle degli altri.
 
@@ -27,7 +30,7 @@ Senza notaio tutto il resto funziona: manca solo la data testimoniata.
 
 ## 2. Crea il sito (una volta sola)
 
-In una chat nuova, con il connettore attivo, scrivi:
+In una chat nuova, con il connettore attivo (menu **+** nella barra dei messaggi → **Connettori**, `mhc-h` acceso), scrivi:
 
 > Installa il mio sito Vestigium.
 
@@ -59,7 +62,7 @@ Di' a Claude, in ogni chat, o una volta per tutte nelle istruzioni di un Progett
 
 La tua email (per l'accesso), il nome della catena (`vestigium-chat:` seguito dall'identificativo del progetto, in chiaro), le impronte e il numero di voci, con le date. **Mai il testo delle voci.** Se il nome del progetto è riservato, chiedi a Claude di creare il progetto con un nome neutro nel campo `notaio`, prima della prima testimonianza.
 
-## Che cosa non è ancora provato (3 dicembre 2026)
+## Che cosa è provato e che cosa no (3 dicembre 2026)
 
-- **Il sito multi-progetto** è provato nell'uso vero con un solo progetto («prova 1», 3 dicembre 2026: progetto creato da Claude, voce con timbro, testimonianza automatica riuscita). Più progetti nella stessa chat: solo su una situazione costruita.
-- `vestigium_installa` sul notaio dà già la pagina nuova (la prende da questo repository), ma i suoi passi parlano ancora di una pagina per progetto finché il notaio non è aggiornato. Claude segue comunque le istruzioni di `vestigium_istruzioni`, che sono quelle nuove.
+- **Provato nell'uso vero, su un account solo:** progetti creati da Claude in una chat normale, proposte con il timbro, messa agli atti, testimonianza automatica e ricevute coerenti con il notaio, due progetti nella stessa chat, chat ritrovata cercando il timbro.
+- **Non ancora provato:** l'installazione da zero da parte di un'altra persona, con il suo account e la sua email. Se qualcosa non va, scrivilo a m.loi@icloud.com: è proprio questa la prova.
