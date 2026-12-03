@@ -109,10 +109,10 @@ Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat, 
 - **Senza notaio una catena si può riscrivere per intero** in modo coerente; il notaio lo impedisce dalla prima testimonianza in poi.
 - **Il nome della catena presso il notaio è in chiaro** (`vestigium-chat:<slug>`). Vestigium per computer cifra il nome del progetto; qui no.
 - **Il timbro non prova chi ha scritto nella chat**; serve solo a ritrovarla.
+- **Il connettore non sa da quale chat viene chiamato.** Misurato il 3 dicembre 2026 con una sonda usa e getta (un server MCP separato, dietro un tunnel temporaneo), chiamata da due chat di claude.ai: in `_meta` arrivano solo `claudecode/toolUseId`, diverso a ogni chiamata, e `progressToken`; tra le intestazioni `user-agent: Claude-User`, `mcp-method`, `mcp-name`, `mcp-protocol-version` e `x-anthropic-client`, uguale nelle due chat. Nessun valore ha la forma dell'identificativo della chat. Su ChatGPT lo stesso esito era stato misurato il 30 novembre (ponte Hermes, MHC-Work-nuovo). Per questo serve il timbro: né il notaio né l'assistente possono ricavare il link della chat.
 
 ## 7. Domande aperte
 
 - **Nome della catena opaco?** Usare per il notaio un identificativo casuale invece del nome del progetto, perché il gestore del notaio non legga i nomi dei progetti.
 - **Ricerca delle chat.** Verificare che la ricerca di claude.ai trovi un codice dentro il testo di una chat, non solo nei titoli.
-- **L'identificativo della chat al posto del timbro.** Su ChatGPT è stato misurato che il connettore non riceve l'identificativo della chat (ponte Hermes, MHC-Work-nuovo). Su claude.ai non è stato misurato: si può far annotare al notaio la *forma* dei metadati che riceve, mai i valori. Se l'identificativo arriva, il timbro può diventare quello.
 - **Le voci con lo stesso timbro in altri progetti**: la teoria (§2) dice che la pagina le mostra accanto alla voce; non è ancora costruito.
