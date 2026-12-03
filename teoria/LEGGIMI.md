@@ -93,10 +93,11 @@ Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat, 
 | Una seconda chat che scrive nello stesso registro | vista nell'uso vero |
 | Fissare la pagina dalla chat, dopo il consenso | vista nell'uso vero |
 | Un altro utente non vede il registro | vista sul database vero, al livello «può usare la pagina» |
-| Più progetti in un sito, formato 2, rifiuto con motivo, fascia del notaio | prova su stato costruito (`prove/prova-pagina.mjs`, 48 controlli, 3 dicembre 2026) |
-| Timbro della chat, sulla voce e attraverso i progetti | prova su stato costruito |
+| Più progetti in un sito, formato 2, rifiuto con motivo, fascia del notaio | prova su stato costruito (`prove/prova-pagina.mjs`, 48 controlli, 3 dicembre 2026); un progetto creato da Claude in una chat normale e una voce in formato 2: vista nell'uso vero (3 dicembre 2026, progetto «prova 1») |
+| Timbro della chat, sulla voce e attraverso i progetti | sulla voce: visto nell'uso vero (`vggkwglcrl`, nella forma provvisoria); attraverso i progetti: prova su stato costruito |
 | Timbro ritrovato con la ricerca di claude.ai | vista fallire nell'uso vero con un codice a trattini; la forma senza trattini è in prova |
-| Ancoraggio automatico e «timbra» | la pagina: prova su stato costruito; l'assistente che lo esegue: solo lettura delle istruzioni |
+| Ancoraggio automatico | visto nell'uso vero (3 dicembre 2026): voce messa agli atti alle 11:13:17, la persona scrive una frase qualsiasi, Claude testimonia alle 11:13:40 con `notaio_timbra_impronta` e salva la ricevuta; ricevuta coerente al verificatore e uguale alla lettura diretta del notaio |
+| «timbra» nel sito multi-progetto | solo lettura delle istruzioni (nel formato 1 l'ancoraggio a richiesta è stato visto nell'uso vero) |
 | Accesso al notaio con il codice via email (pagina di conferma) | vista nell'uso vero (3 dicembre 2026) |
 | Archivio di «Prova chat» (formato 1) | verificatore indipendente: 3 voci, 3 ricevute coerenti |
 | ChatGPT | nessuna prova |
