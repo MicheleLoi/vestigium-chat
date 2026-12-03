@@ -12,6 +12,8 @@ Una pagina tua, nel tuo account Claude, il tuo **sito Vestigium**. Dentro ci son
 - **Giornale del lavoro:** le voci messe agli atti, legate in una catena di impronte SHA-256. Ogni voce porta il **timbro** della chat da cui è nata, per ritrovarla con la ricerca di Claude.
 - **Notaio:** Claude manda al notaio l'impronta dell'ultima voce e il notaio ne testimonia la data. Una fascia colorata dice a colpo d'occhio se tutto è testimoniato.
 
+**Puoi provarlo senza notaio.** Il connettore serve anche a installare la pagina, ma ogni progetto nasce «a richiesta»: finché non scrivi «timbra» e non accendi la testimonianza automatica, al notaio non arriva niente del tuo lavoro. Se lo accendi più tardi, la prima testimonianza copre anche le voci precedenti, con la data di quel giorno.
+
 Non si installa niente sul computer. La conversazione non viene conservata: resta solo la traccia.
 
 ## 1. Collega il notaio (una volta sola)
