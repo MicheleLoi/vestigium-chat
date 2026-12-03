@@ -1,0 +1,83 @@
+{
+  "formato": "vestigium-chat/1",
+  "progetto": "Prova chat",
+  "notaio": "vestigium-chat:prova-chat",
+  "nota": "Archivio della prima pagina di prova (formato 1, un solo progetto), letta dal database della pagina il 3 dicembre 2026 prima del passaggio al sito multi-progetto. Le voci sono quelle messe agli atti con un clic; le ricevute sono quelle copiate dall assistente dalle risposte del notaio. Il campo confermata_da (identificativo opaco dell account) è omesso.",
+  "esportato": "2026-12-03T09:57:55.442Z",
+  "voci": [
+    {
+      "n": 1,
+      "quando": "2026-12-03T08:52:57.920Z",
+      "progetto": "Prova chat",
+      "titolo": "Prova di Vestigium dalla chat normale",
+      "testo": "Il 2 dicembre 2026 si sta provando Vestigium, un registro del lavoro, partendo da una normale chat di claude.ai. Il funzionamento previsto è questo: l'assistente deposita una proposta nella pagina Vestigium, la persona proprietaria la mette agli atti con un clic nel Giornale (dove ogni voce è legata alla precedente da un'impronta SHA-256) e poi, su richiesta, l'assistente manda al notaio la sola impronta dell'ultima voce perché ne testimoni la data. A questo punto della prova la pagina è stata pubblicata con il suo database e le impostazioni del progetto «Prova chat» sono state scritte; la messa agli atti, l'ancoraggio al notaio e la verifica sono i passi successivi. È una prova del funzionamento, non una voce su un lavoro reale.",
+      "proponente": "assistente-claude",
+      "proposta": "p-20261202-prova-chat",
+      "prec": "0000000000000000000000000000000000000000000000000000000000000000",
+      "impronta": "fb8c86b1eaba2f7072f1ff4fcbbe3458aa94cb44ce6ccb7fcb65837256d77e96"
+    },
+    {
+      "n": 2,
+      "quando": "2026-12-03T09:06:03.719Z",
+      "progetto": "Prova chat",
+      "titolo": "Tema a caso: come dare un nome ai file",
+      "testo": "Voce di esempio su un tema scelto a caso: non registra una decisione presa né un lavoro svolto sul progetto.\n\nSpunto: per i file di un progetto si può usare lo schema AAAA-MM-GG_argomento_vNN, per esempio 2026-12-03_verbale-riunione_v01. La data scritta in quest'ordine fa coincidere l'ordine alfabetico con quello cronologico; l'argomento breve rende il file riconoscibile senza aprirlo; il numero di versione evita nomi come «definitivo» o «definitivo-2».\n\nDa decidere, se il tema interessa: adottare lo schema, modificarlo o lasciar perdere.",
+      "proponente": "assistente-claude",
+      "proposta": "p-20261203-nomi-dei-file",
+      "prec": "fb8c86b1eaba2f7072f1ff4fcbbe3458aa94cb44ce6ccb7fcb65837256d77e96",
+      "impronta": "68af96d6a64ca189de3b58610f3cdf264eeaffe117f907f13a84d2acacf23450"
+    },
+    {
+      "n": 3,
+      "quando": "2026-12-03T09:45:42.714Z",
+      "progetto": "Prova chat",
+      "titolo": "Tema a caso: le pause durante il lavoro",
+      "testo": "Voce di esempio su un tema scelto a caso: non registra una decisione presa né un lavoro svolto sul progetto.\n\nSpunto: durante le sessioni di lavoro lunghe si può programmare una breve pausa a intervalli regolari, per esempio cinque minuti ogni ora, e usarla per alzarsi e annotare in una riga il punto a cui si è arrivati. La nota rende più facile riprendere il lavoro dopo l'interruzione. Intervallo e durata sono solo un esempio e vanno adattati al tipo di attività.\n\nDa decidere, se il tema interessa: provare l'abitudine, modificarla o lasciar perdere.",
+      "proponente": "assistente-claude",
+      "proposta": "p-20261203-pause-di-lavoro",
+      "prec": "68af96d6a64ca189de3b58610f3cdf264eeaffe117f907f13a84d2acacf23450",
+      "impronta": "68c8e5ecfd35030f5365b328c738df58610b8da30cbe07e6dc7847d29b713b53"
+    }
+  ],
+  "ricevute": [
+    {
+      "chain_head": "c64398b383a131e4a37107e58536cfba01cf8b6d0a4f8fb5993fdc8911009a9e",
+      "chiesta": "2026-12-03T08:53:21Z",
+      "ended_ts": "2026-12-03T08:53:25Z",
+      "esito": "closed",
+      "impronta": "fb8c86b1eaba2f7072f1ff4fcbbe3458aa94cb44ce6ccb7fcb65837256d77e96",
+      "n": 1,
+      "prev_session_hash": "",
+      "progetto_notaio": "vestigium-chat:prova-chat",
+      "sid": "VC-fb8c86b1eaba2f7072f1ff4f",
+      "via": "notaio_timbra_end",
+      "chiesta_da": "assistente-claude"
+    },
+    {
+      "chain_head": "f9d30745cfb8b701824c60b7adfa60357666ad60d59bae3b5dcb427b57795d75",
+      "chiesta": "2026-12-03T09:07:43Z",
+      "ended_ts": "2026-12-03T09:07:48Z",
+      "esito": "closed",
+      "impronta": "68af96d6a64ca189de3b58610f3cdf264eeaffe117f907f13a84d2acacf23450",
+      "n": 2,
+      "prev_session_hash": "c64398b383a131e4a37107e58536cfba01cf8b6d0a4f8fb5993fdc8911009a9e",
+      "progetto_notaio": "vestigium-chat:prova-chat",
+      "sid": "VC-68af96d6a64ca189de3b5861",
+      "via": "notaio_timbra_end",
+      "chiesta_da": "assistente-claude"
+    },
+    {
+      "chain_head": "09a437a843ec7a184badff6d3de55f0235b123ac1378d5b74b4f74c8ae10cbf9",
+      "chiesta": "2026-12-03T09:45:59Z",
+      "ended_ts": "2026-12-03T09:45:59Z",
+      "esito": "closed",
+      "impronta": "68c8e5ecfd35030f5365b328c738df58610b8da30cbe07e6dc7847d29b713b53",
+      "n": 3,
+      "prev_session_hash": "f9d30745cfb8b701824c60b7adfa60357666ad60d59bae3b5dcb427b57795d75",
+      "progetto_notaio": "vestigium-chat:prova-chat",
+      "sid": "VC-68c8e5ecfd35030f5365b328",
+      "via": "notaio_timbra_impronta",
+      "chiesta_da": "assistente-claude"
+    }
+  ]
+}

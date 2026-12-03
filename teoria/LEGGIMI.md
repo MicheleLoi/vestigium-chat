@@ -1,7 +1,7 @@
 ---
 artifact_type: teoria_prodotto
 scope: Vestigium online (vestigium-chat) — che cos'è, a che cosa serve, com'è fatto
-status: bozza scritta dall'assistente il 3 dicembre 2026, da vidimare
+status: bozza scritta dall'assistente il 3 dicembre 2026, aggiornata con il sito multi-progetto; da vidimare
 modello: teoria di Vestigium per computer (app-tracciabile, teoria-vestigium/LEGGIMI.md)
 ---
 
@@ -17,6 +17,8 @@ Questo è il **nucleo** della teoria di Vestigium online: che cos'è, a che cosa
 
 In più, in questa bozza, c'è una quarta condizione: **deciso, non ancora costruito**.
 
+Il formato 1 (una pagina per progetto, 2–3 dicembre 2026) non è letto dalla pagina nuova: il suo unico Giornale vero, «Prova chat», è archiviato in `archivio/prova-chat-formato-1.json`.
+
 ---
 
 ## 0. Glossario
@@ -28,7 +30,8 @@ In più, in questa bozza, c'è una quarta condizione: **deciso, non ancora costr
 - **Giornale** — le voci messe agli atti di un progetto, numerate da 1 e legate in catena: ogni voce porta l'impronta della precedente.
 - **Impronta** — SHA-256 della forma canonica della voce; se cambia una virgola, cambia.
 - **Chat** — una conversazione con un assistente (claude.ai, Claude per computer, Claude Code, in futuro ChatGPT). Non si conserva.
-- **Timbro della chat** — un codice breve e raro (`VG` + 8 caratteri) che l'assistente scrive nella chat e mette nelle voci che nascono lì. Serve a ritrovare la chat con la ricerca.
+- **Timbro della chat** — un codice breve e raro che l'assistente scrive nella chat e mette nelle voci che nascono lì; entra nell'impronta. Serve a ritrovare la chat con la ricerca. Forma provvisoria: `vg` + 8 consonanti minuscole, una parola sola.
+- **Progetto predefinito** — il progetto in cui una chat deposita, salvo diversa indicazione della persona.
 - **Notaio** — il servizio esterno (MHC-H) che riceve l'impronta dell'ultima voce di un progetto e ne testimonia la data.
 - **Catena notarile** — la sequenza di testimonianze di un progetto presso il notaio, con nome `vestigium-chat:<slug>`.
 - **Ricevuta** — la risposta del notaio, che l'assistente copia nel progetto perché la pagina la mostri e la controlli.
@@ -54,7 +57,7 @@ Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat, 
 
 **Progetto e catena notarile: uno a uno.** Ogni progetto ha la sua catena presso il notaio; il notaio separa già le catene per nome (`project`). Due progetti non condividono mai una catena, e la verifica di un progetto non dice niente sugli altri.
 
-**Progetto e chat: molti a molti.** Un progetto riceve proposte da molte chat: giorni diversi, chat nuove, assistenti diversi (claude.ai, Claude Code, ChatGPT). Il registro è del progetto, non della chat. E una chat può lavorare su più progetti (decisione del founder, 3 dicembre 2026). Per questo l'assistente **dice sempre in quale progetto deposita** ogni proposta, e la proposta porta il progetto come campo: non si deduce dalla chat.
+**Progetto e chat: molti a molti.** Un progetto riceve proposte da molte chat: giorni diversi, chat nuove, assistenti diversi (claude.ai, Claude Code, ChatGPT). Il registro è del progetto, non della chat. E una chat può lavorare su più progetti (decisione del founder, 3 dicembre 2026). La via di mezzo (decisione del founder, 3 dicembre 2026): ogni chat ha un **progetto predefinito**, che l'assistente usa salvo diversa indicazione; e l'assistente **dice sempre in quale progetto deposita** ogni proposta. Il progetto sta nel percorso della proposta e dentro l'impronta della voce: non si deduce dalla chat.
 
 **Chat e timbro: uno a uno.** Il timbro nasce alla prima proposta della chat e si ripete nelle successive, anche quando vanno in progetti diversi. Dalla voce si risale alla chat (si cerca il timbro); dal timbro si trovano tutte le voci nate in quella chat, in tutti i progetti: la pagina, che li vede tutti, mostra accanto alla voce le altre voci con lo stesso timbro.
 
@@ -67,15 +70,15 @@ Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat, 
 
 ## 4. Com'è fatto, in breve (i meccanismi)
 
-**§1 Il sito e i progetti.** Una pagina sola, pubblicata nell'account della persona, con un database. Solo il proprietario scrive; chi riceve il link e la può usare non vede niente del registro. Dentro, i progetti: ciascuno con proposte, Giornale e ricevute separati. La pagina mostra un progetto alla volta e, per ciascuno, che cosa aspetta una decisione e se ci sono voci non testimoniate. Dopo l'installazione l'assistente propone di fissare la pagina nella barra laterale e lo fa solo se la persona dice sì.
+**§1 Il sito e i progetti.** Una pagina sola, pubblicata nell'account della persona, con un database. Solo il proprietario scrive; chi riceve il link e la può usare non vede niente del registro. Dentro, i progetti (`progetti/<id>`, con l'`id` ricavato dal nome e mai cambiato): ciascuno con proposte, Giornale e ricevute separati. L'assistente crea i progetti su richiesta. La pagina mostra a lato l'elenco dei progetti (sul telefono una tendina) con, per ciascuno, quante proposte aspettano una decisione e quante voci non sono testimoniate, e ricorda nel browser l'ultimo aperto. Dopo l'installazione l'assistente propone di fissare la pagina nella barra laterale e lo fa solo se la persona dice sì.
 
 **§2 L'assistente e le istruzioni.** L'assistente riceve le istruzioni dal notaio (`vestigium_istruzioni`) o dal file `claude/ISTRUZIONI-ASSISTENTE.md`. Il link del sito sta nelle istruzioni del Progetto di claude.ai (o si dice all'inizio della chat), così ogni chat sa dove scrivere; il progetto Vestigium di ogni proposta l'assistente lo dice ogni volta, perché una chat può servirne più d'uno. Se la chat normale non riesce a scrivere nel database, la strada di riserva è Claude Code sul web.
 
-**§3 Proposte, messa agli atti, Giornale.** L'assistente deposita una proposta nel progetto. La persona preme «Metti agli atti» e conferma, oppure «Rifiuta», con un motivo facoltativo che resta scritto. La voce porta il numero successivo, l'impronta della precedente, il progetto e il timbro della chat; l'impronta copre tutto questo. Le voci non si modificano: una correzione è una voce nuova.
+**§3 Proposte, messa agli atti, Giornale.** L'assistente deposita una proposta nel progetto. La persona preme «Metti agli atti» e conferma, oppure «Rifiuta», con un motivo facoltativo che resta scritto: le rifiutate restano visibili, con il motivo. La voce porta il numero successivo, l'impronta della precedente, il progetto e il timbro della chat; l'impronta copre tutto questo (formato `vestigium-chat/2`). Le voci non si modificano: una correzione è una voce nuova.
 
-**§4 Il timbro della chat.** L'assistente scrive nella risposta, su una riga a sé, «Timbro Vestigium: VGxxxxxxxx», e lo mette nella proposta; la pagina lo mostra sulla voce con «Copia per cercare la chat». Lo stesso schema del timbro SB del second brain.
+**§4 Il timbro della chat.** L'assistente sceglie il timbro alla prima proposta della chat, lo scrive nella risposta su una riga a sé («Timbro Vestigium: …») e lo mette in ogni proposta; la pagina lo mostra sulla voce con «Copia per cercare la chat». Lo stesso schema del timbro SB del second brain. La ricerca di claude.ai spezza le parole ai trattini e cerca per inizio di parola (visto il 3 dicembre 2026: `p-20261202-prova-chat` ha restituito ogni chat con una parola in «p»), per questo il timbro è una parola sola, senza trattini; se le cifre siano accettabili e se la ricerca legga le risposte di Claude è in prova.
 
-**§5 Il notaio.** La pagina non chiama il notaio: lo fa l'assistente, con il connettore. Ancora l'ultima voce del progetto, perché attraverso la catena copre tutte le precedenti. Due modi: **automatico**, alla risposta successiva dell'assistente, se la persona l'ha accettato per quel progetto; **a richiesta**, con la parola «timbra». La ricevuta entra nel progetto e la pagina la controlla (`chain_head` = SHA-256(`prev_session_hash` + impronta)). «Verifica» confronta l'ultima impronta presso il notaio con il Giornale.
+**§5 Il notaio.** La pagina non chiama il notaio: lo fa l'assistente, con il connettore. Ancora l'ultima voce del progetto, perché attraverso la catena copre tutte le precedenti. Due modi: **automatico**, alla risposta successiva dell'assistente in una chat che ha depositato in quel progetto, se la persona l'ha acceso sulla pagina (campo `ancoraggio` del progetto); **a richiesta**, con la parola «timbra». Una fascia in cima al progetto dice lo stato: verde (tutto testimoniato), ambra (voci da testimoniare, e come), rossa (catena o ricevuta che non torna). La ricevuta entra nel progetto e la pagina la controlla (`chain_head` = SHA-256(`prev_session_hash` + impronta)). «Verifica» confronta l'ultima impronta presso il notaio con il Giornale.
 
 **§6 Esportazione e verifica indipendente.** Ogni progetto si scarica in JSON e Markdown; `strumenti/verifica.mjs` ricontrolla la catena senza la pagina e senza l'assistente.
 
@@ -90,10 +93,12 @@ Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat, 
 | Una seconda chat che scrive nello stesso registro | vista nell'uso vero |
 | Fissare la pagina dalla chat, dopo il consenso | vista nell'uso vero |
 | Un altro utente non vede il registro | vista sul database vero, al livello «può usare la pagina» |
-| Più progetti in un sito, formato 2, rifiuto con motivo | deciso, non ancora costruito |
-| Timbro della chat, ritrovato con la ricerca di claude.ai | deciso, non ancora costruito; la ricerca non è stata provata |
-| Ancoraggio automatico e «timbra» | deciso, non ancora costruito |
-| Accesso al notaio con il solo link via email | prova su stato costruito; non pubblicato sul server |
+| Più progetti in un sito, formato 2, rifiuto con motivo, fascia del notaio | prova su stato costruito (`prove/prova-pagina.mjs`, 47 controlli, 3 dicembre 2026) |
+| Timbro della chat, sulla voce e attraverso i progetti | prova su stato costruito |
+| Timbro ritrovato con la ricerca di claude.ai | vista fallire nell'uso vero con un codice a trattini; la forma senza trattini è in prova |
+| Ancoraggio automatico e «timbra» | la pagina: prova su stato costruito; l'assistente che lo esegue: solo lettura delle istruzioni |
+| Accesso al notaio con il codice via email (pagina di conferma) | vista nell'uso vero (3 dicembre 2026) |
+| Archivio di «Prova chat» (formato 1) | verificatore indipendente: 3 voci, 3 ricevute coerenti |
 | ChatGPT | nessuna prova |
 
 ## 6. I limiti noti
@@ -108,4 +113,5 @@ Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat, 
 
 - **Nome della catena opaco?** Usare per il notaio un identificativo casuale invece del nome del progetto, perché il gestore del notaio non legga i nomi dei progetti.
 - **Ricerca delle chat.** Verificare che la ricerca di claude.ai trovi un codice dentro il testo di una chat, non solo nei titoli.
-- **Il progetto «Prova chat»** (formato 1, a livello radice del database) resta leggibile nel sito multi-progetto come primo progetto, senza spostare voci.
+- **L'identificativo della chat al posto del timbro.** Su ChatGPT è stato misurato che il connettore non riceve l'identificativo della chat (ponte Hermes, MHC-Work-nuovo). Su claude.ai non è stato misurato: si può far annotare al notaio la *forma* dei metadati che riceve, mai i valori. Se l'identificativo arriva, il timbro può diventare quello.
+- **Le voci con lo stesso timbro in altri progetti**: la teoria (§2) dice che la pagina le mostra accanto alla voce; non è ancora costruito.

@@ -1,29 +1,36 @@
 {
-  "formato": "vestigium-chat/1",
-  "progetto": "Esempio",
-  "esportato": "2026-12-02T20:15:00.000Z",
+  "formato": "vestigium-chat/2",
+  "progetto": {
+    "id": "esempio",
+    "nome": "Esempio",
+    "notaio": "vestigium-chat:esempio"
+  },
+  "esportato": "2026-12-03T10:10:00.000Z",
   "voci": [
     {
+      "progetto": "esempio",
       "n": 1,
-      "quando": "2026-12-02T20:10:00.000Z",
-      "progetto": "Esempio",
+      "quando": "2026-12-03T10:00:00.000Z",
       "titolo": "Si comincia",
       "testo": "Prima voce di esempio: il progetto parte con il Giornale vuoto.",
       "proponente": "assistente-claude",
-      "proposta": "p-20261202-inizio",
+      "proposta": "p-20261203-inizio",
+      "timbro": "vgtsbgxqhm",
       "prec": "0000000000000000000000000000000000000000000000000000000000000000",
-      "impronta": "771de3325a29e375573821aed9b1e7e6de2bcc4b25e393e8e2c678c48a9061b7"
+      "impronta": "a29ba98650758a657af0824aad260a93d4d097d363be1a77e5212fe8da803b51"
     },
     {
+      "progetto": "esempio",
       "n": 2,
-      "quando": "2026-12-02T20:12:30.000Z",
-      "progetto": "Esempio",
+      "quando": "2026-12-03T10:05:00.000Z",
       "titolo": "Una scelta, con le sue ragioni",
-      "testo": "Seconda voce di esempio. Le voci non si modificano: una correzione è una voce nuova che cita questa per numero.\n\nI caratteri accentati (è, à, ù) e le virgolette \"doppie\" entrano nell’impronta così come sono.",
+      "testo": "Seconda voce di esempio, nata in un altra chat. Le voci non si modificano: una correzione è una voce nuova che cita questa per numero.\n\nI caratteri accentati (è, à, ù) e le virgolette \"doppie\" entrano nell’impronta così come sono.",
       "proponente": "assistente-claude",
-      "proposta": "p-20261202-scelta",
-      "prec": "771de3325a29e375573821aed9b1e7e6de2bcc4b25e393e8e2c678c48a9061b7",
-      "impronta": "99f1a2447feb2b07b2de423038166d60483c6d5c78289658a5ba8fe71e3add77"
+      "proposta": "p-20261203-scelta",
+      "timbro": "",
+      "prec": "a29ba98650758a657af0824aad260a93d4d097d363be1a77e5212fe8da803b51",
+      "impronta": "f2577a56f6b234ee651f38da08639c8ad60461cc061c03592ab01705ab140a79"
     }
-  ]
+  ],
+  "ricevute": []
 }

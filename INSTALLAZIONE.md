@@ -6,11 +6,11 @@
 
 ## Che cosa ottieni
 
-Una pagina tua, nel tuo account Claude, con:
+Una pagina tua, nel tuo account Claude, il tuo **sito Vestigium**. Dentro ci sono i tuoi progetti, e per ciascuno:
 
-- **Da decidere:** le proposte che Claude deposita;
-- **Giornale del lavoro:** le voci che hai messo agli atti con un clic, legate in una catena di impronte SHA-256;
-- **Notaio:** quando scrivi a Claude «Ancora Vestigium al notaio», Claude manda al notaio l'impronta dell'ultima voce e il notaio ne testimonia la data. La pagina mostra la ricevuta e controlla che sia coerente.
+- **Proposte dell'assistente:** ciò che Claude propone di mettere agli atti. Tu metti agli atti con un clic, oppure rifiuti, con un motivo se vuoi.
+- **Giornale del lavoro:** le voci messe agli atti, legate in una catena di impronte SHA-256. Ogni voce porta il **timbro** della chat da cui è nata, per ritrovarla con la ricerca di Claude.
+- **Notaio:** Claude manda al notaio l'impronta dell'ultima voce e il notaio ne testimonia la data. Una fascia colorata dice a colpo d'occhio se tutto è testimoniato.
 
 Non si installa niente sul computer. La conversazione non viene conservata: resta solo la traccia.
 
@@ -18,44 +18,49 @@ Non si installa niente sul computer. La conversazione non viene conservata: rest
 
 1. Su claude.ai apri **Impostazioni → Connettori → Aggiungi connettore personalizzato**.
 2. Nome: `mhc-h`. URL: `https://mhc.micheleloi.pro/notaio-mcp/mcp`.
-3. Premi **Connetti**: si apre la pagina di accesso del notaio. Scrivi la tua email e premi **Mandami il link per entrare**.
-4. Apri l'email del notaio. Copia il link (tasto destro sul link, «Copia indirizzo») e incollalo nella pagina, poi premi **Entra e autorizza Claude**. Se hai già cliccato il link, incolla l'indirizzo della pagina in cui sei arrivato. Se è la prima volta, il tuo account si crea così, senza password. Le tue impronte sono separate da quelle degli altri.
+3. Premi **Connetti**: si apre la pagina di accesso del notaio. Scegli **Accedi con un codice via email, senza password**, scrivi la tua email e premi **Invia il codice**.
+4. Apri l'email del notaio e clicca il link. Nella pagina di conferma premi **Copia il codice di accesso**, torna alla pagina del notaio, incollalo e premi **Entra**. Se è la prima volta, il tuo account si crea così, senza password. Le tue impronte sono separate da quelle degli altri.
 
 Fai tutto entro una decina di minuti dal clic su «Connetti»; se il tempo scade, ricomincia da «Connetti».
 
-**Finché il notaio non è aggiornato**, la pagina di accesso chiede email e password, e la password non si crea da soli. Senza notaio tutto il resto funziona (vedi il punto 2, «senza connettore»).
+Senza notaio tutto il resto funziona: manca solo la data testimoniata.
 
-Serve un account Claude che permetta di aggiungere connettori personalizzati.
-
-## 2. Crea la pagina del tuo progetto
+## 2. Crea il sito (una volta sola)
 
 In una chat nuova, con il connettore attivo, scrivi:
 
-> Installa Vestigium per il progetto *Nome del progetto*.
+> Installa il mio sito Vestigium.
 
-Claude chiede al notaio la pagina (`vestigium_installa`) e la pubblica nel tuo account. Poi scrive nella pagina il nome del progetto e la catena presso il notaio, e ti dà il link. Una pagina per progetto. Solo tu puoi mettere agli atti.
+Claude chiede al notaio la pagina (`vestigium_installa`), la pubblica nel tuo account e ti dà il link. Poi ti chiede se vuoi fissarla nella barra laterale. Solo tu puoi mettere agli atti; chi riceve il link non vede niente.
 
-**Senza connettore** puoi scrivere invece: «Pubblica come pagina il file `claude/vestigium.html` di github.com/MicheleLoi/vestigium-chat, seguendo il README». Funziona tutto tranne l'ancoraggio al notaio.
+**Senza connettore** puoi scrivere invece: «Pubblica come pagina il file `claude/vestigium.html` di github.com/MicheleLoi/vestigium-chat, seguendo il README».
 
-## 3. Lavora
+## 3. Crea un progetto
 
-Quando lavori sul progetto, di' a Claude: «Il registro Vestigium di questo progetto è *link della pagina*. Leggi le istruzioni con `vestigium_istruzioni`». Se usi un Progetto di Claude, metti questa frase nelle sue istruzioni.
+> Crea in Vestigium il progetto *Nome*.
 
-- Chiedi: «proponi una voce su…». La proposta compare nella pagina.
-- Sulla pagina: **Metti agli atti**, poi **Conferma**. Oppure **Rifiuta**.
-- Quando vuoi fissare la data (a fine giornata, dopo una scelta importante), scrivi a Claude: **«Ancora Vestigium al notaio»**. Claude ti dice la data del notaio e la ricevuta compare sulla pagina.
-- **«Verifica Vestigium col notaio»**: Claude controlla se l'ultima impronta presso il notaio coincide con l'ultima voce.
+Il progetto compare a sinistra nella pagina (sul telefono, nella tendina in alto). Ogni progetto ha il suo Giornale e la sua catena presso il notaio.
+
+## 4. Lavora
+
+Di' a Claude, in ogni chat, o una volta per tutte nelle istruzioni di un Progetto di claude.ai:
+
+> Il mio sito Vestigium è *link della pagina*. Il progetto predefinito di questa chat è *Nome*. Leggi le istruzioni con `vestigium_istruzioni`.
+
+- Chiedi: «proponi una voce su…». Claude ti dice in quale progetto la deposita e scrive il timbro della chat.
+- Sulla pagina: **Metti agli atti**, poi **Conferma: metti agli atti**. Oppure **Rifiuta**, con un motivo se vuoi.
+- Per far testimoniare la data scrivi a Claude **«timbra»**. Oppure accendi sulla pagina **Testimonianza automatica**: Claude lo farà da sé alla sua risposta successiva.
+- **«Verifica Vestigium col notaio»**: Claude controlla che l'ultima impronta presso il notaio coincida con il Giornale.
 - **Scarica il Giornale (JSON)** ti dà la tua copia. Chiunque può verificarla con `node strumenti/verifica.mjs giornale.json`.
+- Per ritrovare la chat da cui è nata una voce: **Copia per cercare la chat**, poi incolla nella ricerca di Claude.
 
 ## Che cosa vede chi gestisce il notaio
 
-La tua email (per l'accesso), il nome della catena (`vestigium-chat:` seguito dal nome del progetto, in chiaro), le impronte e il numero di voci, con le date. **Mai il testo delle voci.** Se il nome del progetto è riservato, chiedi a Claude di mettere un nome neutro nel campo `notaio` di `impostazioni/progetto` prima del primo ancoraggio.
+La tua email (per l'accesso), il nome della catena (`vestigium-chat:` seguito dall'identificativo del progetto, in chiaro), le impronte e il numero di voci, con le date. **Mai il testo delle voci.** Se il nome del progetto è riservato, chiedi a Claude di creare il progetto con un nome neutro nel campo `notaio`, prima della prima testimonianza.
 
-## Che cosa non è ancora provato (2 dicembre 2026)
+## Che cosa non è ancora provato (3 dicembre 2026)
 
-- **L'accesso al notaio con il solo link via email.** È scritto e provato con un Supabase simulato (link copiato, indirizzo d'arrivo, codice), ma non ancora pubblicato sul server né provato con un'email vera.
-
-- **Che una chat normale di claude.ai possa creare la pagina e scriverci.** Finora la pagina è stata pubblicata e riempita da Claude Code. È la prima cosa da verificare: se la tua chat non ci riesce, Claude deve dirtelo, e Vestigium in chat per ora non funziona lì.
-- **Lo strumento `notaio_timbra_impronta`**, che ancora con una chiamata sola, è scritto e provato ma non ancora pubblicato sul server. Finché manca, Claude usa la chiusura semplice che il notaio ha già, e il risultato è lo stesso. Anche `vestigium_installa` e `vestigium_istruzioni` arrivano con quella pubblicazione: fino ad allora usa la strada «senza connettore» del punto 2.
-
-Provato il 2 dicembre 2026 sulla pagina vera, da Claude Code: proposta, messa agli atti con un clic, catena integra al verificatore indipendente, ancoraggio fatto dall'assistente con il notaio vero (nessuna seduta rimasta aperta), ricevuta sulla pagina. La chiamata al notaio fatta **dalla pagina** è stata invece rifiutata da Claude: per questo l'ancoraggio passa dalla chat.
+- **Il sito multi-progetto** è provato solo su una situazione costruita (`prove/prova-pagina.mjs`). Nell'uso vero è stata provata la versione precedente, un progetto per pagina.
+- **Il timbro della chat ritrovato con la ricerca di claude.ai.** La forma del timbro è provvisoria: la prova di ricerca è in corso.
+- **La testimonianza automatica** dipende da Claude che la esegue alla risposta successiva: non è ancora stata vista nell'uso vero.
+- `vestigium_installa` sul notaio dà già la pagina nuova (la prende da questo repository), ma i suoi passi parlano ancora di una pagina per progetto finché il notaio non è aggiornato. Claude segue comunque le istruzioni di `vestigium_istruzioni`, che sono quelle nuove.
