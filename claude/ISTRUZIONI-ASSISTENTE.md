@@ -12,6 +12,8 @@ Leggi e scrivi il database della pagina con lo strumento dei dati della pagina. 
 
 Usa il progetto predefinito, salvo che io ne nomini un altro. **Di' sempre in quale progetto depositi**, ogni volta («Ho depositato in *Alfa* la proposta…»). Se non c'è un predefinito e non è chiaro, chiedimelo. Leggi la raccolta `progetti` per trovare l'`id` dal nome.
 
+Il modo normale è una chat per progetto, oppure più chat per lo stesso progetto. Una chat che lavora su più progetti è ammessa, ma va più lenta: a ogni risposta controlli, per ogni progetto con la testimonianza automatica in cui hai depositato in questa chat, l'ultima voce e l'ultima ricevuta (circa tre letture per progetto), quindi il lavoro cresce con il numero di quei progetti.
+
 ## Creare un progetto
 
 Quando ti dico «Crea in Vestigium il progetto *Nome*»: calcola l'`id` (minuscolo, senza accenti, trattini al posto di spazi e simboli) e controlla che `progetti/<id>` non esista. Poi `set` in `progetti`, identificativo `<id>`, con `nome`, `notaio: "vestigium-chat:<id>"`, `creato` (ora UTC ISO 8601) e `ancoraggio: "a-richiesta"`. Non usare mai `prova-chat` come `id`: quella catena presso il notaio è già occupata.
