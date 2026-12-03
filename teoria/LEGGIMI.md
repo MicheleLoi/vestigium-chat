@@ -30,7 +30,7 @@ Il formato 1 (una pagina per progetto, 2–3 dicembre 2026) non è letto dalla p
 - **Giornale** — le voci messe agli atti di un progetto, numerate da 1 e legate in catena: ogni voce porta l'impronta della precedente.
 - **Impronta** — SHA-256 della forma canonica della voce; se cambia una virgola, cambia.
 - **Chat** — una conversazione con un assistente (claude.ai, Claude per computer, Claude Code, in futuro ChatGPT). Non si conserva.
-- **Timbro della chat** — un codice breve e raro che l'assistente scrive nella chat e mette nelle voci che nascono lì; entra nell'impronta. Serve a ritrovare la chat con la ricerca. Forma provvisoria: `vg` + 8 consonanti minuscole, una parola sola.
+- **Timbro della chat** — un codice breve e raro che l'assistente scrive nella chat e mette nelle voci che nascono lì; entra nell'impronta. Serve a ritrovare la chat con la ricerca. Forma: `vg` + 8 consonanti minuscole, una parola sola (per esempio `vggkwglcrl`).
 - **Progetto predefinito** — il progetto in cui una chat deposita, salvo diversa indicazione della persona.
 - **Notaio** — il servizio esterno (MHC-H) che riceve l'impronta dell'ultima voce di un progetto e ne testimonia la data.
 - **Catena notarile** — la sequenza di testimonianze di un progetto presso il notaio, con nome `vestigium-chat:<slug>`.
@@ -76,7 +76,7 @@ Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat, 
 
 **§3 Proposte, messa agli atti, Giornale.** L'assistente deposita una proposta nel progetto. La persona preme «Metti agli atti» e conferma, oppure «Rifiuta», con un motivo facoltativo che resta scritto: le rifiutate restano visibili, con il motivo. La voce porta il numero successivo, l'impronta della precedente, il progetto e il timbro della chat; l'impronta copre tutto questo (formato `vestigium-chat/2`). Le voci non si modificano: una correzione è una voce nuova.
 
-**§4 Il timbro della chat.** L'assistente sceglie il timbro alla prima proposta della chat, lo scrive nella risposta su una riga a sé («Timbro Vestigium: …») e lo mette in ogni proposta; la pagina lo mostra sulla voce con «Copia per cercare la chat». Lo stesso schema del timbro SB del second brain. La ricerca di claude.ai spezza le parole ai trattini e cerca per inizio di parola (visto il 3 dicembre 2026: `p-20261202-prova-chat` ha restituito ogni chat con una parola in «p»), per questo il timbro è una parola sola, senza trattini; se le cifre siano accettabili e se la ricerca legga le risposte di Claude è in prova.
+**§4 Il timbro della chat.** L'assistente sceglie il timbro alla prima proposta della chat, lo scrive nella risposta su una riga a sé («Timbro Vestigium: …») e lo mette in ogni proposta; la pagina lo mostra sulla voce con «Copia per cercare la chat». Lo stesso schema del timbro SB del second brain. La ricerca di claude.ai spezza le parole ai trattini e cerca per inizio di parola (visto il 3 dicembre 2026: `p-20261202-prova-chat` ha restituito ogni chat con una parola in «p»); un timbro di sole lettere, una parola sola, scritto da Claude nella risposta, è stato invece ritrovato (`vggkwglcrl`, 3 dicembre 2026). Quindi la ricerca legge anche le risposte di Claude.
 
 **§5 Il notaio.** La pagina non chiama il notaio: lo fa l'assistente, con il connettore. Ancora l'ultima voce del progetto, perché attraverso la catena copre tutte le precedenti. Due modi: **automatico**, alla risposta successiva dell'assistente in una chat che ha depositato in quel progetto, se la persona l'ha acceso sulla pagina (campo `ancoraggio` del progetto); **a richiesta**, con la parola «timbra». Una fascia in cima al progetto dice lo stato: verde (tutto testimoniato), ambra (voci da testimoniare, e come), rossa (catena o ricevuta che non torna). La ricevuta entra nel progetto e la pagina la controlla (`chain_head` = SHA-256(`prev_session_hash` + impronta)). «Verifica» confronta l'ultima impronta presso il notaio con il Giornale.
 
@@ -94,8 +94,8 @@ Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat, 
 | Fissare la pagina dalla chat, dopo il consenso | vista nell'uso vero |
 | Un altro utente non vede il registro | vista sul database vero, al livello «può usare la pagina» |
 | Più progetti in un sito, formato 2, rifiuto con motivo, fascia del notaio | prova su stato costruito (`prove/prova-pagina.mjs`, 48 controlli, 3 dicembre 2026); un progetto creato da Claude in una chat normale e una voce in formato 2: vista nell'uso vero (3 dicembre 2026, progetto «prova 1») |
-| Timbro della chat, sulla voce e attraverso i progetti | sulla voce: visto nell'uso vero (`vggkwglcrl`, nella forma provvisoria); attraverso i progetti: prova su stato costruito |
-| Timbro ritrovato con la ricerca di claude.ai | vista fallire nell'uso vero con un codice a trattini; la forma senza trattini è in prova |
+| Timbro della chat, sulla voce e attraverso i progetti | sulla voce: visto nell'uso vero (`vggkwglcrl`); attraverso i progetti: prova su stato costruito |
+| Timbro ritrovato con la ricerca di claude.ai | visto nell'uso vero (3 dicembre 2026): `vggkwglcrl`, scritto da Claude nella risposta, ritrova la chat; un codice a trattini (`p-20261202-prova-chat`) invece no |
 | Ancoraggio automatico | visto nell'uso vero (3 dicembre 2026): voce messa agli atti alle 11:13:17, la persona scrive una frase qualsiasi, Claude testimonia alle 11:13:40 con `notaio_timbra_impronta` e salva la ricevuta; ricevuta coerente al verificatore e uguale alla lettura diretta del notaio |
 | «timbra» nel sito multi-progetto | solo lettura delle istruzioni (nel formato 1 l'ancoraggio a richiesta è stato visto nell'uso vero) |
 | Accesso al notaio con il codice via email (pagina di conferma) | vista nell'uso vero (3 dicembre 2026) |
@@ -114,5 +114,4 @@ Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat, 
 ## 7. Domande aperte
 
 - **Nome della catena opaco?** Usare per il notaio un identificativo casuale invece del nome del progetto, perché il gestore del notaio non legga i nomi dei progetti.
-- **Ricerca delle chat.** Verificare che la ricerca di claude.ai trovi un codice dentro il testo di una chat, non solo nei titoli.
 - **Le voci con lo stesso timbro in altri progetti**: la teoria (§2) dice che la pagina le mostra accanto alla voce; non è ancora costruito.

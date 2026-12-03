@@ -42,6 +42,7 @@ Quanto è provato, e con che prova, sta in [`teoria/LEGGIMI.md`](teoria/LEGGIMI.
 - **Nell'uso vero, con la versione di un progetto per pagina:** pagina creata e riempita da una chat normale di claude.ai; messa agli atti con un clic; una seconda chat che scrive nello stesso registro; tre voci testimoniate dal notaio vero (anche con `notaio_timbra_impronta`); pagina fissata dalla chat con il consenso; un altro utente non vede il registro.
 - **Su una situazione costruita, con il sito multi-progetto:** `node prove/prova-pagina.mjs` controlla 48 punti, tra cui due progetti con catene separate, timbro che attraversa i progetti, rifiuto con motivo, stato del notaio (verde, ambra, rosso), testimonianza automatica, esportazione confermata dal verificatore indipendente, manomissione segnalata, telefono senza scorrimento orizzontale.
 - **Nell'uso vero, con il sito multi-progetto (3 dicembre 2026):** Claude crea il progetto «prova 1» e deposita una proposta con il timbro; voce N. 1 in formato 2 messa agli atti; **testimonianza automatica** riuscita alla risposta successiva di Claude, senza «timbra», con ricevuta coerente e uguale alla lettura diretta del notaio.
-- **Non ancora provato:** più progetti nella stessa chat nell'uso vero; la ricerca del timbro con la ricerca di claude.ai.
+- **Ricerca:** il timbro `vggkwglcrl`, scritto da Claude nella risposta, ritrova la chat con la ricerca di claude.ai.
+- **Non ancora provato:** più progetti nella stessa chat nell'uso vero.
 
 È una versione leggera di Vestigium, l'applicazione per computer che segue una cartella di lavoro con Git. Questa non segue file: tiene solo proposte, Giornale e ricevute.

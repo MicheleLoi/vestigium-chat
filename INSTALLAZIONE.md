@@ -61,5 +61,4 @@ La tua email (per l'accesso), il nome della catena (`vestigium-chat:` seguito da
 ## Che cosa non è ancora provato (3 dicembre 2026)
 
 - **Il sito multi-progetto** è provato nell'uso vero con un solo progetto («prova 1», 3 dicembre 2026: progetto creato da Claude, voce con timbro, testimonianza automatica riuscita). Più progetti nella stessa chat: solo su una situazione costruita.
-- **Il timbro della chat ritrovato con la ricerca di claude.ai.** La forma del timbro è provvisoria: la prova di ricerca è in corso.
 - `vestigium_installa` sul notaio dà già la pagina nuova (la prende da questo repository), ma i suoi passi parlano ancora di una pagina per progetto finché il notaio non è aggiornato. Claude segue comunque le istruzioni di `vestigium_istruzioni`, che sono quelle nuove.
