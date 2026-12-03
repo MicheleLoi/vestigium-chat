@@ -12,6 +12,20 @@ Leggi e scrivi il database della pagina con lo strumento dei dati della pagina. 
 
 Usa il progetto predefinito, salvo che io ne nomini un altro. **Di' sempre in quale progetto depositi**, ogni volta («Ho depositato in *Alfa* la proposta…»). Se non c'è un predefinito e non è chiaro, chiedimelo. Leggi la raccolta `progetti` per trovare l'`id` dal nome.
 
+## Ritmo
+
+Inizio chat: leggi `progetti/<id>.ritmo` (`freno-forte`|`freno`|`neutro`|`gas`|`gas-forte`; assente = `neutro`). Prima risposta, riga a sé: «Ritmo: <livello>»; se neutro aggiungi «Puoi chiedermi più freno o più gas.»
+
+«Ritmo X» / «Più freno» / «Più gas» (±1): `update` di `ritmo`, conferma in una riga, applica. «Che ritmo ho?»: progetto, livello, una riga.
+
+- freno-forte: dichiara le assunzioni, una domanda per volta, nulla senza il mio sì, mostra i contro.
+- freno: lavoro sostanzioso → prima le domande, una per volta. Cose piccole: subito.
+- neutro: niente.
+- gas: sui dettagli scegli tu e dichiara l'assunzione in una riga; chiedi solo se la richiesta è ambigua.
+- gas-forte: esegui, riassumi alla fine.
+
+Sempre: agli atti e rifiuto sono miei; chiedi prima di azioni irreversibili o esterne.
+
 ## Creare un progetto
 
 Quando ti dico «Crea in Vestigium il progetto *Nome*»: calcola l'`id` (minuscolo, senza accenti, trattini al posto di spazi e simboli) e controlla che `progetti/<id>` non esista. Poi `set` in `progetti`, identificativo `<id>`, con `nome`, `notaio: "vestigium-chat:<id>"`, `creato` (ora UTC ISO 8601) e `ancoraggio: "a-richiesta"`. Non usare mai `prova-chat` come `id`: quella catena presso il notaio è già occupata.

@@ -57,6 +57,7 @@ Di' a Claude, in ogni chat, o una volta per tutte nelle istruzioni di un Progett
 - Sulla pagina: **Metti agli atti**, poi **Conferma: metti agli atti**. Oppure **Rifiuta**, con un motivo se vuoi.
 - Per far testimoniare la data scrivi a Claude **«timbra»**. Oppure accendi sulla pagina **Testimonianza automatica**: Claude lo farà da sé alla sua risposta successiva.
 - **«Verifica Vestigium col notaio»**: Claude controlla che l'ultima impronta presso il notaio coincida con il Giornale.
+- **Ritmo:** quanto Claude ti chiede prima di lavorare, da **freno forte** a **gas forte**. All'inizio è **neutro**. Scrivi «Più freno», «Più gas» o «Ritmo freno»: vale per il progetto, anche nelle chat successive. Claude lo indica all'inizio di ogni chat.
 - **Scarica il Giornale (JSON)** ti dà la tua copia. Chiunque può verificarla con `node strumenti/verifica.mjs giornale.json`.
 - Per ritrovare la chat da cui è nata una voce: **Copia per cercare la chat**, poi incolla nella ricerca di Claude.
 
