@@ -47,7 +47,7 @@ Di' a Claude, in ogni chat, o una volta per tutte nelle istruzioni di un Progett
 
 > Il mio sito Vestigium è *link della pagina*. Il progetto predefinito di questa chat è *Nome*. Leggi le istruzioni con `vestigium_istruzioni`.
 
-- Il modo normale è **una chat per progetto**, oppure più chat per lo stesso progetto. Una chat può lavorare anche su più progetti, ma con la testimonianza automatica rallenta: a ogni risposta Claude controlla ciascun progetto in cui ha depositato in quella chat.
+- Il modo normale è **una chat per progetto**, oppure più chat per lo stesso progetto. Una chat può lavorare anche su più progetti, ma con la testimonianza automatica rallenta: a ogni risposta Claude controlla ciascun progetto in cui ha depositato in quella chat. E Claude può sbagliare progetto. Se te ne accorgi prima del clic, rifiuta la proposta e chiedigli di rifarla nel progetto giusto. Se è già nel Giornale, la voce resta dov'è: chiedi a Claude due voci di correzione, una nel progetto sbagliato e una in quello giusto.
 - Chiedi: «proponi una voce su…». Claude ti dice in quale progetto la deposita e scrive il timbro della chat.
 - Sulla pagina: **Metti agli atti**, poi **Conferma: metti agli atti**. Oppure **Rifiuta**, con un motivo se vuoi.
 - Per far testimoniare la data scrivi a Claude **«timbra»**. Oppure accendi sulla pagina **Testimonianza automatica**: Claude lo farà da sé alla sua risposta successiva.
