@@ -93,7 +93,7 @@ Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat, 
 | Una seconda chat che scrive nello stesso registro | vista nell'uso vero |
 | Fissare la pagina dalla chat, dopo il consenso | vista nell'uso vero |
 | Un altro utente non vede il registro | vista sul database vero, al livello «può usare la pagina» |
-| Più progetti in un sito, formato 2, rifiuto con motivo, fascia del notaio | prova su stato costruito (`prove/prova-pagina.mjs`, 47 controlli, 3 dicembre 2026) |
+| Più progetti in un sito, formato 2, rifiuto con motivo, fascia del notaio | prova su stato costruito (`prove/prova-pagina.mjs`, 48 controlli, 3 dicembre 2026) |
 | Timbro della chat, sulla voce e attraverso i progetti | prova su stato costruito |
 | Timbro ritrovato con la ricerca di claude.ai | vista fallire nell'uso vero con un codice a trattini; la forma senza trattini è in prova |
 | Ancoraggio automatico e «timbra» | la pagina: prova su stato costruito; l'assistente che lo esegue: solo lettura delle istruzioni |

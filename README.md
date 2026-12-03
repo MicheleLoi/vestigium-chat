@@ -40,7 +40,7 @@ ChatGPT costruisce la sua versione seguendo `chatgpt/PER-CHATGPT.md`. Se rispett
 Quanto è provato, e con che prova, sta in [`teoria/LEGGIMI.md`](teoria/LEGGIMI.md) §5. In breve:
 
 - **Nell'uso vero, con la versione di un progetto per pagina:** pagina creata e riempita da una chat normale di claude.ai; messa agli atti con un clic; una seconda chat che scrive nello stesso registro; tre voci testimoniate dal notaio vero (anche con `notaio_timbra_impronta`); pagina fissata dalla chat con il consenso; un altro utente non vede il registro.
-- **Su una situazione costruita, con il sito multi-progetto:** `node prove/prova-pagina.mjs` controlla 47 punti, tra cui due progetti con catene separate, timbro che attraversa i progetti, rifiuto con motivo, stato del notaio (verde, ambra, rosso), testimonianza automatica, esportazione confermata dal verificatore indipendente, manomissione segnalata, telefono senza scorrimento orizzontale.
+- **Su una situazione costruita, con il sito multi-progetto:** `node prove/prova-pagina.mjs` controlla 48 punti, tra cui due progetti con catene separate, timbro che attraversa i progetti, rifiuto con motivo, stato del notaio (verde, ambra, rosso), testimonianza automatica, esportazione confermata dal verificatore indipendente, manomissione segnalata, telefono senza scorrimento orizzontale.
 - **Non ancora provato:** il sito multi-progetto nell'uso vero; la ricerca del timbro con la ricerca di claude.ai; la testimonianza automatica eseguita da Claude.
 
 È una versione leggera di Vestigium, l'applicazione per computer che segue una cartella di lavoro con Git. Questa non segue file: tiene solo proposte, Giornale e ricevute.

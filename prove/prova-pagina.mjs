@@ -150,6 +150,7 @@ await page.locator("#auto-ancora").check();
 await page.waitForFunction(() => window.__store.get("progetti/alfa").ancoraggio === "automatico");
 await page.waitForSelector("text=Verrà testimoniata alla prossima risposta di Claude");
 controlla(true, "la scelta si salva nel progetto e la fascia lo dice");
+controlla((await testo(page, "#modo-notaio")) === "In questo progetto è accesa.", "il riquadro del notaio spiega il modo automatico e dice che è acceso");
 
 console.log("Esportazione e verificatore indipendente:");
 await page.getByRole("button", { name: "Scarica il Giornale (JSON)" }).click();

@@ -210,8 +210,9 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 0 
           <h3 class="sezione" id="h-notaio">Il notaio</h3>
           <div class="riquadro">
             <p><strong>Il testimone esterno del tuo lavoro.</strong> Riceve solo l'impronta dell'ultima voce e il numero di voci, mai il testo, e ne testimonia la data. Attraverso la catena, quella data copre tutte le voci precedenti.</p>
-            <p class="nota">La pagina non chiama il notaio: lo fa Claude, con il connettore del notaio, e salva qui la ricevuta. Per farlo subito scrivi a Claude:</p>
-            <p><span class="email" id="frase-ancora">timbra</span> <button type="button" class="piccolo" id="b-frase">Copia</button></p>
+            <p class="nota">La pagina non chiama il notaio: lo fa Claude, con il connettore del notaio, e salva qui la ricevuta. Ci sono due modi.</p>
+            <p><strong>Automatico.</strong> Accendi «Testimonianza automatica» in cima al progetto: Claude manda al notaio l'ultima voce da sé, all'inizio della sua risposta successiva in una chat che lavora su questo progetto. Non devi scrivere niente: basta continuare a lavorare in chat. <span id="modo-notaio"></span></p>
+            <p><strong>A richiesta.</strong> Quando vuoi la data subito, scrivi a Claude: <span class="email" id="frase-ancora">timbra</span> <button type="button" class="piccolo" id="b-frase">Copia</button></p>
             <p class="nota">Per un controllo: «Verifica Vestigium col notaio». Finché non colleghi il notaio, Vestigium lavora lo stesso: proposte, Giornale e catena funzionano, manca solo la data testimoniata.</p>
           </div>
         </section>
@@ -487,6 +488,7 @@ function renderFascia(p, ultima) {
   const f = $("fascia-notaio");
   const auto = p.ancoraggio === "automatico";
   $("auto-ancora").checked = auto;
+  $("modo-notaio").textContent = auto ? "In questo progetto è accesa." : "In questo progetto è spenta.";
   $("auto-ancora").disabled = !db;
   let cls = "", titolo = "", testo = "";
   const ricevuteKo = [...coerenza.values()].some((c) => c === false);
