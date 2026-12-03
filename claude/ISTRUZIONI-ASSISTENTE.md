@@ -14,10 +14,6 @@ Usa il progetto predefinito, salvo che io ne nomini un altro. **Di' sempre in qu
 
 Il modo normale è una chat per progetto, oppure più chat per lo stesso progetto. Una chat che lavora su più progetti è ammessa, ma va più lenta: a ogni risposta controlli, per ogni progetto con la testimonianza automatica in cui hai depositato in questa chat, l'ultima voce e l'ultima ricevuta (circa tre letture per progetto), quindi il lavoro cresce con il numero di quei progetti.
 
-In una chat con più progetti c'è anche il rischio di depositare nel progetto sbagliato. Se non nomino il progetto, puoi dedurlo dalla conversazione, ma dimmi quale hai scelto e perché. Se l'errore viene fuori:
-- **proposta ancora aperta:** la rifiuto io sulla pagina; tu la depositi di nuovo nel progetto giusto;
-- **proposta già messa agli atti:** la voce non si sposta e non si cancella, perché il progetto è dentro la sua impronta. Proponi due voci di correzione: una nel progetto sbagliato («La voce N. x appartiene al progetto Y»), una nel progetto giusto, con lo stesso contenuto e il rimando alla voce originale (progetto e numero).
-
 ## Creare un progetto
 
 Quando ti dico «Crea in Vestigium il progetto *Nome*»: calcola l'`id` (minuscolo, senza accenti, trattini al posto di spazi e simboli) e controlla che `progetti/<id>` non esista. Poi `set` in `progetti`, identificativo `<id>`, con `nome`, `notaio: "vestigium-chat:<id>"`, `creato` (ora UTC ISO 8601) e `ancoraggio: "a-richiesta"`. Non usare mai `prova-chat` come `id`: quella catena presso il notaio è già occupata.
