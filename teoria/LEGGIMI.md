@@ -48,15 +48,15 @@ Persona
          ├─ Ricevute del notaio                    al più una per voce
          └─ Catena notarile vestigium-chat:<slug>  esattamente 1 per progetto
 
-Chat ──(scrive proposte, ancora)──▶ Progetto       N chat per progetto
-Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat
+Chat ──(scrive proposte, ancora)──▶ Progetto       molti a molti
+Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat, in uno o più progetti
 ```
 
 **Progetto e catena notarile: uno a uno.** Ogni progetto ha la sua catena presso il notaio; il notaio separa già le catene per nome (`project`). Due progetti non condividono mai una catena, e la verifica di un progetto non dice niente sugli altri.
 
-**Progetto e chat: uno a molti, non uno a uno.** Un progetto riceve proposte da molte chat: giorni diversi, chat nuove, assistenti diversi (claude.ai, Claude Code, ChatGPT). Il registro è del progetto, non della chat. La regola inversa è una convenzione, non un vincolo tecnico: **una chat lavora per un progetto solo**, quello indicato nelle istruzioni del Progetto di claude.ai o detto all'inizio. Se una chat dovesse toccare due progetti, il suo timbro comparirebbe in entrambi, e da ciascun progetto si ritroverebbe la stessa chat: non rompe niente, ma confonde, e l'assistente lo evita.
+**Progetto e chat: molti a molti.** Un progetto riceve proposte da molte chat: giorni diversi, chat nuove, assistenti diversi (claude.ai, Claude Code, ChatGPT). Il registro è del progetto, non della chat. E una chat può lavorare su più progetti (decisione del founder, 3 dicembre 2026). Per questo l'assistente **dice sempre in quale progetto deposita** ogni proposta, e la proposta porta il progetto come campo: non si deduce dalla chat.
 
-**Chat e timbro: uno a uno.** Il timbro nasce alla prima proposta della chat e si ripete nelle successive. Dalla voce si risale alla chat (si cerca il timbro); dal timbro si trovano tutte le voci nate in quella chat.
+**Chat e timbro: uno a uno.** Il timbro nasce alla prima proposta della chat e si ripete nelle successive, anche quando vanno in progetti diversi. Dalla voce si risale alla chat (si cerca il timbro); dal timbro si trovano tutte le voci nate in quella chat, in tutti i progetti: la pagina, che li vede tutti, mostra accanto alla voce le altre voci con lo stesso timbro.
 
 ## 3. I vincoli
 
@@ -69,7 +69,7 @@ Chat ──(1 timbro)──▶ voci nate in quella chat      1 timbro per chat
 
 **§1 Il sito e i progetti.** Una pagina sola, pubblicata nell'account della persona, con un database. Solo il proprietario scrive; chi riceve il link e la può usare non vede niente del registro. Dentro, i progetti: ciascuno con proposte, Giornale e ricevute separati. La pagina mostra un progetto alla volta e, per ciascuno, che cosa aspetta una decisione e se ci sono voci non testimoniate. Dopo l'installazione l'assistente propone di fissare la pagina nella barra laterale e lo fa solo se la persona dice sì.
 
-**§2 L'assistente e le istruzioni.** L'assistente riceve le istruzioni dal notaio (`vestigium_istruzioni`) o dal file `claude/ISTRUZIONI-ASSISTENTE.md`. Il link del sito e il progetto stanno nelle istruzioni del Progetto di claude.ai, così ogni chat del Progetto sa dove scrivere. Se la chat normale non riesce a scrivere nel database, la strada di riserva è Claude Code sul web.
+**§2 L'assistente e le istruzioni.** L'assistente riceve le istruzioni dal notaio (`vestigium_istruzioni`) o dal file `claude/ISTRUZIONI-ASSISTENTE.md`. Il link del sito sta nelle istruzioni del Progetto di claude.ai (o si dice all'inizio della chat), così ogni chat sa dove scrivere; il progetto Vestigium di ogni proposta l'assistente lo dice ogni volta, perché una chat può servirne più d'uno. Se la chat normale non riesce a scrivere nel database, la strada di riserva è Claude Code sul web.
 
 **§3 Proposte, messa agli atti, Giornale.** L'assistente deposita una proposta nel progetto. La persona preme «Metti agli atti» e conferma, oppure «Rifiuta», con un motivo facoltativo che resta scritto. La voce porta il numero successivo, l'impronta della precedente, il progetto e il timbro della chat; l'impronta copre tutto questo. Le voci non si modificano: una correzione è una voce nuova.
 
